@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Accedi')}"></head>
+<body>
+<!-- Versione provvisoria di MU_1: la grafica definitiva segue il mock-up -->
+<main class="login">
+    <h1>StudyDesk</h1>
+    <p th:if="${param.error}" class="errore">E-mail o password non corrette.</p>
+    <p th:if="${param.logout}" class="successo">Disconnessione effettuata.</p>
+    <form th:action="@{/login}" method="post">
+        <label for="email">E-mail</label>
+        <input type="text" id="email" name="email" required autofocus>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit">Accedi</button>
+    </form>
+    <p>Non hai un account? <a th:href="@{/registrazione}">Registrati</a></p>
+</main>
+</body>
+</html>

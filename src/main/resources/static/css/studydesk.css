@@ -1,0 +1,11 @@
+/* Foglio di stile comune di StudyDesk.
+   Proprietaria: Giulia Nazzecone (fase 1: stile ricavato dai mock-up). */
+body { margin: 0; font-family: Arial, sans-serif; display: flex; min-height: 100vh; }
+.menu-laterale { width: 220px; background: #0b4f9c; color: #fff; padding: 16px; }
+.menu-laterale a { color: #fff; text-decoration: none; }
+.menu-laterale ul { list-style: none; padding: 0; }
+.menu-laterale li { margin: 8px 0; }
+.contenuto { flex: 1; padding: 24px; }
+.login { margin: 60px auto; width: 320px; display: flex; flex-direction: column; gap: 8px; }
+.errore { color: #c62828; }
+.successo { color: #2e7d32; }

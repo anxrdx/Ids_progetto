@@ -1,0 +1,5 @@
+# Copia questo file in application-dev.properties (stessa cartella)
+# e inserisci le credenziali del tuo MySQL locale.
+# application-dev.properties è escluso da Git: non va mai condiviso.
+spring.datasource.username=root
+spring.datasource.password=LA_TUA_PASSWORD

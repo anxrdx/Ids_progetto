@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- Intestazione comune: th:replace="~{fragments/layout :: head('Titolo')}" -->
+<head th:fragment="head(titolo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titolo} + ' - StudyDesk'">StudyDesk</title>
+    <link rel="stylesheet" th:href="@{/css/studydesk.css}">
+</head>
+
+<body>
+<!-- Menu laterale per ruolo: th:replace="~{fragments/layout :: menu}" -->
+<nav th:fragment="menu" class="menu-laterale">
+    <div class="logo">StudyDesk</div>
+    <ul>
+        <li sec:authorize="hasRole('STUDENTE')"><a th:href="@{/prenotazioni/cerca}">Cerca aule</a></li>
+        <li sec:authorize="hasRole('STUDENTE')"><a th:href="@{/prenotazioni/mie}">Le mie prenotazioni</a></li>
+        <li sec:authorize="hasRole('GESTORE')"><a th:href="@{/aule}">Gestione aule</a></li>
+        <li sec:authorize="hasRole('GESTORE')"><a th:href="@{/aule/chiusure}">Chiudi aula</a></li>
+        <li sec:authorize="hasRole('AMMINISTRATORE')"><a th:href="@{/utenti}">Gestione utenti</a></li>
+        <li sec:authorize="hasRole('AMMINISTRATORE')"><a th:href="@{/regole}">Impostazioni di sistema</a></li>
+    </ul>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Esci</button>
+    </form>
+</nav>
+</body>
+</html>

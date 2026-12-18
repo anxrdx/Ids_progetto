@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="contenuto">
+    <h1>Benvenuto in StudyDesk</h1>
+    <p>Accesso effettuato come <strong sec:authentication="name">utente</strong>.</p>
+</main>
+</body>
+</html>
