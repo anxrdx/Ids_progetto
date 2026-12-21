@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/layout :: head('Chiudi aula')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="contenuto pagina-gestione">
+
+    <div class="intestazione-pagina">
+        <div>
+            <p class="breadcrumb">GESTIONE SPAZI / CHIUDI AULA</p>
+            <h1>Chiudi aula studio</h1>
+            <p class="sottotitolo">
+                Indica l'aula, la data e il motivo della chiusura.
+                Le prenotazioni attive per quella data verranno annullate.
+            </p>
+        </div>
+    </div>
+
+    <!-- Modulo per la chiusura -->
+    <section class="scheda-form">
+
+        <h2>Nuova chiusura</h2>
+
+        <form>
+
+            <div class="campo-form">
+                <label for="aula">Seleziona aula</label>
+                <select id="aula" name="aula" required>
+                    <option value="">Seleziona un'aula</option>
+                    <option value="1">Aula Studio Falcone e Borsellino</option>
+                    <option value="2">Biblioteca Scientifica – Sala Studio A</option>
+                    <option value="3">Aula Studio Informatica</option>
+                    <option value="4">Aula Studio Umanistica</option>
+                    <option value="5">Aula Studio Ingegneria</option>
+                </select>
+            </div>
+
+            <div class="campo-form">
+                <label for="data">Data della chiusura</label>
+                <input type="date" id="data" name="data" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="motivo">Motivo della chiusura</label>
+                <input type="text" id="motivo" name="motivo"
+                       placeholder="Es. Lavori di manutenzione" required>
+            </div>
+
+            <div class="avviso-chiusura">
+                Attenzione: ci sono 18 prenotazioni attive che verranno annullate.
+            </div>
+
+            <div class="azioni-form">
+                <button type="reset" class="btn btn-annulla">Annulla</button>
+                <button type="button" class="btn btn-conferma">
+                    Conferma chiusura
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Tabella delle chiusure programmate -->
+    <section class="scheda-form chiusure-programmate">
+
+        <h2>Chiusure programmate</h2>
+
+        <div class="tabella-scroll">
+            <table class="tabella-aule">
+                <thead>
+                <tr>
+                    <th>Aula</th>
+                    <th>Data</th>
+                    <th>Motivo</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+                    <td>Aula Studio Umanistica</td>
+                    <td>18/11/2026</td>
+                    <td>Lavori di sanificazione</td>
+                </tr>
+
+                <tr>
+                    <td>Aula Studio Informatica</td>
+                    <td>27/11/2026</td>
+                    <td>Sostituzione arredi</td>
+                </tr>
+
+                <tr>
+                    <td>Biblioteca Scientifica – Sala Studio A</td>
+                    <td>08/12/2026</td>
+                    <td>Chiusura festiva</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
