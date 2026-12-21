@@ -1,0 +1,67 @@
+package it.unisa.studydesk.dao;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.Collection;
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import it.unisa.studydesk.model.Prenotazione;
+import it.unisa.studydesk.model.StatoPrenotazione;
+
+/** Accesso alla tabella prenotazione. */
+public interface PrenotazioneDAO extends JpaRepository<Prenotazione, Integer> {
+
+    /**
+     * Vero se la postazione ha già una prenotazione, in uno degli stati indicati,
+     * che si sovrappone alla fascia oraria (UC_GP_1, flusso 4.a).
+     * Due fasce si sovrappongono se ciascuna inizia prima che l'altra finisca.
+     */
+    @Query("""
+            select case when count(p) > 0 then true else false end
+            from Prenotazione p
+            where p.postazione.idPostazione = :idPostazione
+              and p.data = :data
+              and p.stato in :stati
+              and p.oraInizio < :oraFine
+              and p.oraFine > :oraInizio
+            """)
+    boolean esisteSovrapposizionePostazione(@Param("idPostazione") Integer idPostazione,
+                                            @Param("data") LocalDate data,
+                                            @Param("oraInizio") LocalTime oraInizio,
+                                            @Param("oraFine") LocalTime oraFine,
+                                            @Param("stati") Collection<StatoPrenotazione> stati);
+
+    /**
+     * Vero se lo studente ha già una prenotazione, in uno degli stati indicati,
+     * che si sovrappone alla fascia oraria (UC_GP_1, flusso 4.b).
+     */
+    @Query("""
+            select case when count(p) > 0 then true else false end
+            from Prenotazione p
+            where p.studente.idUtente = :idStudente
+              and p.data = :data
+              and p.stato in :stati
+              and p.oraInizio < :oraFine
+              and p.oraFine > :oraInizio
+            """)
+    boolean esisteSovrapposizioneStudente(@Param("idStudente") Integer idStudente,
+                                          @Param("data") LocalDate data,
+                                          @Param("oraInizio") LocalTime oraInizio,
+                                          @Param("oraFine") LocalTime oraFine,
+                                          @Param("stati") Collection<StatoPrenotazione> stati);
+
+    /** Prenotazioni di uno studente, dalla più recente: "Le mie prenotazioni" (MU_5, RF_GP_3). */
+    List<Prenotazione> findByStudenteIdUtenteOrderByDataDescOraInizioDesc(Integer idStudente);
+
+    /** Prenotazioni di un'aula in una data, negli stati indicati: piantina (MU_4) e chiusura di un'aula. */
+    List<Prenotazione> findByPostazioneAulaIdAulaAndDataAndStatoIn(Integer idAula, LocalDate data,
+                                                                   Collection<StatoPrenotazione> stati);
+
+    /** Prenotazioni nello stato indicato con scadenza del check-in già passata (Scheduler, RNF_P_2). */
+    List<Prenotazione> findByStatoAndScadenzaCheckInBefore(StatoPrenotazione stato, LocalDateTime istante);
+}
