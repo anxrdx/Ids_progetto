@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/layout :: head('Gestione aule')}"></head>
+
+<body>
+
+<!-- Menu laterale -->
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<!-- Contenuto principale -->
+<main class="contenuto pagina-gestione">
+
+    <div class="intestazione-pagina">
+        <div>
+            <p class="breadcrumb">GESTIONE SPAZI / GESTIONE AULE</p>
+            <h1>Gestione aule</h1>
+            <p class="sottotitolo">
+                Aggiungi, modifica o elimina le aule studio prenotabili dagli studenti.
+            </p>
+        </div>
+
+        <button type="button" class="btn btn-primary">
+            + Aggiungi aula
+        </button>
+    </div>
+
+    <!-- Tabella delle aule -->
+    <section class="scheda-tabella">
+        <table class="tabella-aule">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Edificio</th>
+                <th>Piano</th>
+                <th>Postazioni</th>
+                <th>Orario</th>
+                <th>Stato</th>
+                <th>Azioni</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr>
+                <td>Aula Studio Falcone e Borsellino</td>
+                <td>D2</td>
+                <td>1</td>
+                <td>20</td>
+                <td>08:30–19:30</td>
+                <td><span class="stato stato-aperta">Aperta</span></td>
+                <td>
+                    <button type="button" class="azione-modifica">Modifica</button>
+                    <button type="button" class="azione-elimina">Elimina</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Biblioteca Scientifica – Sala Studio A</td>
+                <td>F</td>
+                <td>Terra</td>
+                <td>40</td>
+                <td>09:00–18:00</td>
+                <td><span class="stato stato-aperta">Aperta</span></td>
+                <td>
+                    <button type="button" class="azione-modifica">Modifica</button>
+                    <button type="button" class="azione-elimina">Elimina</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Aula Studio Informatica</td>
+                <td>F2</td>
+                <td>2</td>
+                <td>30</td>
+                <td>08:30–20:00</td>
+                <td><span class="stato stato-aperta">Aperta</span></td>
+                <td>
+                    <button type="button" class="azione-modifica">Modifica</button>
+                    <button type="button" class="azione-elimina">Elimina</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Aula Studio Umanistica</td>
+                <td>C1</td>
+                <td>Terra</td>
+                <td>35</td>
+                <td>09:00–17:00</td>
+                <td><span class="stato stato-chiusa">Chiusa</span></td>
+                <td>
+                    <button type="button" class="azione-modifica">Modifica</button>
+                    <button type="button" class="azione-elimina">Elimina</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Aula Studio Ingegneria</td>
+                <td>E1</td>
+                <td>1</td>
+                <td>25</td>
+                <td>10:00–19:00</td>
+                <td><span class="stato stato-aperta">Aperta</span></td>
+                <td>
+                    <button type="button" class="azione-modifica">Modifica</button>
+                    <button type="button" class="azione-elimina">Elimina</button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+</body>
+</html>
