@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
@@ -25,35 +24,33 @@
     <!-- Modulo per la chiusura -->
     <section class="scheda-form">
 
-        <h2>Nuova chiusura</h2>
-
         <form>
 
             <div class="campo-form">
-                <label for="aula">Seleziona aula</label>
+                <label for="aula">Aula *</label>
                 <select id="aula" name="aula" required>
                     <option value="">Seleziona un'aula</option>
-                    <option value="1">Aula Studio Falcone e Borsellino</option>
-                    <option value="2">Biblioteca Scientifica – Sala Studio A</option>
-                    <option value="3">Aula Studio Informatica</option>
-                    <option value="4">Aula Studio Umanistica</option>
-                    <option value="5">Aula Studio Ingegneria</option>
+                    <option value="1">Aula Studio Falcone e Borsellino – Edificio D2, Piano 1</option>
+                    <option value="2">Biblioteca Scientifica – Sala Studio A – Edificio F, Piano Terra</option>
+                    <option value="3">Aula Studio Informatica – Edificio F2, Piano 2</option>
+                    <option value="4">Aula Studio Umanistica – Edificio C1, Piano Terra</option>
+                    <option value="5">Aula Studio Ingegneria – Edificio E1, Piano 1</option>
                 </select>
             </div>
 
             <div class="campo-form">
-                <label for="data">Data della chiusura</label>
+                <label for="data">Data *</label>
                 <input type="date" id="data" name="data" required>
             </div>
 
             <div class="campo-form">
-                <label for="motivo">Motivo della chiusura</label>
+                <label for="motivo">Motivo *</label>
                 <input type="text" id="motivo" name="motivo"
                        placeholder="Es. Lavori di manutenzione" required>
             </div>
 
             <div class="avviso-chiusura">
-                Attenzione: ci sono 18 prenotazioni attive che verranno annullate.
+                Ci sono 18 prenotazioni attive che verranno annullate
             </div>
 
             <div class="azioni-form">

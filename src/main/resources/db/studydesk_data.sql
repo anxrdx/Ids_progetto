@@ -16,7 +16,7 @@ INSERT INTO aula (nome, edificio, piano, orario_apertura, orario_chiusura, numer
     ('Biblioteca Scientifica – Sala Studio A',  'F',  'Terra', '09:00:00', '18:00:00', 40),
     ('Aula Studio Informatica',                 'F2', '2',     '08:30:00', '20:00:00', 30),
     ('Aula Studio Umanistica',                  'C1', 'Terra', '09:00:00', '17:00:00', 35),
-    ('Aula Studio Ingegneria',                  'E1', '1',     '08:30:00', '19:00:00', 25);
+    ('Aula Studio Ingegneria',                  'E1', '1',     '10:00:00', '19:00:00', 25);
 
 -- Postazioni: da 1 a numero_postazioni per ogni aula
 INSERT INTO postazione (id_aula, numero)
@@ -37,7 +37,7 @@ ORDER BY a.id_aula, n.num;
 INSERT INTO utente_registrato (nome, cognome, matricola, email, password_hash, ruolo, stato) VALUES
     ('Antonio',  'Russo',    NULL,         'a.russo@unisa.it',                '$2a$10$kjj.yaDxdvBJ0ypPrGV7OOhRLJu9aoluYRFy8MPesO7XiuvdshTy2', 'AMMINISTRATORE', 'Attivo'),
     ('Giuseppe', 'Esposito', NULL,         'g.esposito@unisa.it',             '$2a$10$kjj.yaDxdvBJ0ypPrGV7OOhRLJu9aoluYRFy8MPesO7XiuvdshTy2', 'GESTORE',        'Attivo'),
-    ('Mario',    'Rossi',    '0512106001', 'm.rossi@studenti.unisa.it',       '$2a$10$kjj.yaDxdvBJ0ypPrGV7OOhRLJu9aoluYRFy8MPesO7XiuvdshTy2', 'STUDENTE',       'Attivo'),
+    ('Mario',    'Rossi',    '0512105432', 'm.rossi@studenti.unisa.it',       '$2a$10$kjj.yaDxdvBJ0ypPrGV7OOhRLJu9aoluYRFy8MPesO7XiuvdshTy2', 'STUDENTE',       'Attivo'),
     ('Sara',     'Bianchi',  '0512106002', 's.bianchi@studenti.unisa.it',     '$2a$10$kjj.yaDxdvBJ0ypPrGV7OOhRLJu9aoluYRFy8MPesO7XiuvdshTy2', 'STUDENTE',       'Attivo'),
     ('Luca',     'De Rosa',  '0512103890', 'l.derosa@studenti.unisa.it',      '$2a$10$kjj.yaDxdvBJ0ypPrGV7OOhRLJu9aoluYRFy8MPesO7XiuvdshTy2', 'STUDENTE',       'Bloccato'),
     ('Elena',    'Marino',   '0512104417', 'e.marino12@studenti.unisa.it',    '$2a$10$kjj.yaDxdvBJ0ypPrGV7OOhRLJu9aoluYRFy8MPesO7XiuvdshTy2', 'STUDENTE',       'Attivo'),
@@ -51,6 +51,7 @@ SELECT id_utente,
            WHEN '0512103890' THEN 3      -- Luca De Rosa: bloccato
            WHEN '0512104417' THEN 1      -- Elena Marino
            WHEN '0512105126' THEN 2      -- Martina Santoro
+           WHEN '0512105432' THEN 1      -- Mario Rossi
            ELSE 0
        END,
        CASE matricola
