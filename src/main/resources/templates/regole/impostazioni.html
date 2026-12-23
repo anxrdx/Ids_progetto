@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/layout :: head('Impostazioni di sistema')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<!-- MU_9: Impostazioni di sistema -->
+<main class="contenuto pagina-gestione">
+
+    <div class="intestazione-pagina">
+        <div>
+            <p class="breadcrumb">AMMINISTRAZIONE SISTEMA / CONFIGURAZIONE</p>
+            <h1>Impostazioni di sistema</h1>
+            <p class="sottotitolo">
+                Configura i parametri globali per le prenotazioni, le finestre temporali di check-in
+                e le politiche di gestione no-show.
+            </p>
+        </div>
+    </div>
+
+    <section class="scheda-form">
+
+        <h2>Parametri operativi prenotazioni</h2>
+        <p class="sottotitolo">
+            Definisci le soglie standard applicate a tutte le aule studio e alle prenotazioni degli studenti.
+        </p>
+
+        <!-- I campi sono di testo e non "number": i valori non interi (es. 3,5) devono arrivare
+             al sistema, che li segnala come previsto da UC_GS_1 e dai test case TC_GS. -->
+        <form>
+
+            <div class="griglia-parametri">
+
+                <div class="campo-form">
+                    <label for="durataMassima">
+                        Durata massima prenotazione <span class="limiti">Min: 1h • Max: 12h</span>
+                    </label>
+                    <div class="campo-unita">
+                        <input type="text" inputmode="numeric" id="durataMassima" name="durataMassima" value="4">
+                        <span>ore</span>
+                    </div>
+                    <p class="aiuto-campo">Limite continuativo per singola sessione di studio per utente.</p>
+                </div>
+
+                <div class="campo-form">
+                    <label for="tempoCheckIn">
+                        Tempo massimo per il check-in <span class="limiti">Min: 5m • Max: 60m</span>
+                    </label>
+                    <div class="campo-unita">
+                        <input type="text" inputmode="numeric" id="tempoCheckIn" name="tempoCheckIn" value="15">
+                        <span>min</span>
+                    </div>
+                    <p class="aiuto-campo">Tolleranza oraria prima del rilascio automatico del posto.</p>
+                </div>
+
+                <div class="campo-form">
+                    <label for="numeroNoShowBlocco">
+                        Numero di no-show prima del blocco <span class="limiti">Min: 1 • Max: 10</span>
+                    </label>
+                    <div class="campo-unita">
+                        <input type="text" inputmode="numeric" id="numeroNoShowBlocco" name="numeroNoShowBlocco" value="3">
+                    </div>
+                    <p class="aiuto-campo">Mancate presenze che portano al blocco dell'account.</p>
+                </div>
+
+                <div class="campo-form">
+                    <label for="durataBlocco">
+                        Durata del blocco <span class="limiti">Min: 1 • Max: 30</span>
+                    </label>
+                    <div class="campo-unita">
+                        <input type="text" inputmode="numeric" id="durataBlocco" name="durataBlocco" value="7">
+                        <span>gg</span>
+                    </div>
+                    <p class="aiuto-campo">Periodo di interdizione automatica dal portale di prenotazione.</p>
+                </div>
+
+            </div>
+
+            <div class="nota-info">
+                <strong>Nota applicativa di Ateneo</strong><br>
+                Le modifiche si applicano alle nuove prenotazioni. Le prenotazioni attualmente attive o già
+                confermate per la giornata manterranno i parametri originali fino alla loro scadenza naturale.
+            </div>
+
+            <div class="azioni-form">
+                <button type="reset" class="btn btn-annulla">Annulla</button>
+                <button type="button" class="btn btn-primary">Salva modifiche</button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

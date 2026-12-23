@@ -247,3 +247,249 @@ body { margin: 0; font-family: Arial, sans-serif; display: flex; min-height: 100
         width: 100%;
     }
 }
+
+
+/* =========================================
+   PAGINE MU_1 LOGIN E MU_2 REGISTRAZIONE
+   (aggiunte da Andrea Zottoli)
+   ========================================= */
+
+.pagina-accesso {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f6fa;
+    min-height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.scheda-accesso {
+    background-color: white;
+    border-radius: 10px;
+    padding: 32px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.logo-accesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.logo-nome {
+    color: #0b4f9c;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo-ateneo {
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.scheda-accesso h1 {
+    color: #172b4d;
+    font-size: 22px;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.sottotitolo-accesso {
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+    margin: 0 0 24px;
+}
+
+.scheda-accesso .campo-form {
+    max-width: none;
+    margin-bottom: 16px;
+}
+
+.riga-campi {
+    display: flex;
+    gap: 12px;
+}
+
+.riga-campi .campo-form {
+    flex: 1;
+    min-width: 0;
+}
+
+.scheda-accesso input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.btn-intero {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.link-accesso {
+    background-color: #f8fafc;
+    border-radius: 6px;
+    color: #334155;
+    font-size: 13px;
+    text-align: center;
+    padding: 12px;
+    margin: 20px 0 0;
+}
+
+.link-accesso a {
+    color: #0b4f9c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.messaggio-errore,
+.messaggio-successo {
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 10px 12px;
+    margin: 0 0 16px;
+}
+
+.messaggio-errore {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.messaggio-successo {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.campo-form label .limiti {
+    float: right;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+/* =========================================
+   PAGINA GESTIONE UTENTI - MU_8
+   ========================================= */
+
+.barra-azioni {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.campo-ricerca {
+    flex: 1;
+    max-width: 420px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.email-utente {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.no-show-limite {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.stato-bloccato {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.stato-disattivato {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.azione-sblocca {
+    background-color: #0b4f9c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 10px;
+}
+
+.azione-disattivata {
+    border: none;
+    background: none;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px;
+}
+
+/* =========================================
+   PAGINA IMPOSTAZIONI DI SISTEMA - MU_9
+   ========================================= */
+
+.griglia-parametri {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    margin-top: 20px;
+}
+
+.griglia-parametri .campo-form {
+    max-width: none;
+}
+
+.campo-unita {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.campo-unita input {
+    flex: 1;
+}
+
+.campo-unita span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.aiuto-campo {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0;
+}
+
+.nota-info {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 14px;
+    margin: 10px 0 22px;
+}
+
+@media (max-width: 768px) {
+    .griglia-parametri,
+    .riga-campi {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .barra-azioni {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
