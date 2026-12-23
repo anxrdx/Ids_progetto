@@ -33,4 +33,39 @@ Gli utenti di `studydesk_data.sql` hanno tutti la password `Password123!`:
 |---|---|---|---|
 | Antonio Russo | a.russo@unisa.it | Amministratore | Attivo |
 | Giuseppe Esposito | g.esposito@unisa.it | Gestore | Attivo |
-|
+| Mario Rossi | m.rossi@studenti.unisa.it | Studente | Attivo |
+| Sara Bianchi | s.bianchi@studenti.unisa.it | Studente | Attivo |
+| Luca De Rosa | l.derosa@studenti.unisa.it | Studente | Bloccato fino al 20/11/2026 |
+| Chiara Vivaldi | c.vivaldi1@studenti.unisa.it | Studente | Disattivato |
+
+Sono gli utenti di scenari, test case e mock-up del RAD. Il login legge gli utenti dal database:
+Chiara Vivaldi, con account "Disattivato", non riesce ad accedere (RF_GS_2).
+
+## Struttura e proprietari
+
+Il codice segue i sottosistemi dell'SDD. Ogni package ha un proprietario, che approva le modifiche al proprio codice.
+
+| Package `it.unisa.studydesk.` | Sottosistema (SDD) | Facade (ODD) | Proprietario |
+|---|---|---|---|
+| `config` | Configurazione, filtro di accesso | – | Andrea |
+| `model`, `dao` | Accesso ai Dati (UtenteDAO, StudenteDAO, AulaDAO, …) | – | Manuel |
+| `prenotazioni` | Prenotazioni | PrenotazioneService | Manuel |
+| `scadenze` | Scadenze e No-show | ScadenzeService | Manuel |
+| `aule` | Gestione Aule e Chiusure | AulaService, ChiusuraService | Giulia |
+| `autenticazione` | Autenticazione | AutenticazioneService, AutorizzazioneService | Andrea |
+| `registrazione` | Registrazione | RegistrazioneService | Andrea |
+| `utenti` | Gestione Utenti | UtenteService | Andrea |
+| `regole` | Gestione Regole di Sistema | RegoleSistemaService | Andrea |
+
+Le pagine Thymeleaf sono in `src/main/resources/templates/<sottosistema>/` e usano il layout comune
+`templates/fragments/layout.html`. Il foglio di stile comune `static/css/studydesk.css` è di Giulia.
+
+## Regole di lavoro
+
+- Non si lavora su `main`: ogni attività ha un branch `feature/<argomento>` (es. `feature/chiusura-aula`).
+- Pull request piccole, una per attività, con la CI verde.
+- Review a rotazione: Manuel rivede Giulia, Giulia rivede Andrea, Andrea rivede Manuel.
+- Un Controller usa soltanto la facade del proprio sottosistema; una facade usa un altro sottosistema
+  soltanto tramite la sua facade (ODD, pattern Facade).
+- I Service ricevono il `Clock` per iniezione e non usano `LocalDateTime.now()`, così i test fissano l'orario.
+  Nei test si usa `TestClockConfig` (src/test/.../config), fisso al 16/11/2026 alle 09:00 come nel Test Plan.
