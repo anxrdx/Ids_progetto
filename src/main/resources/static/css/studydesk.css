@@ -11,6 +11,112 @@ body { margin: 0; font-family: Arial, sans-serif; display: flex; min-height: 100
 .successo { color: #2e7d32; }
 
 /* =========================================
+   PAGINA CERCA AULE - MU_3
+   (aggiunte da Manuel Picarella)
+   ========================================= */
+
+/* Modulo di ricerca: i tre campi e il pulsante su una riga */
+.modulo-ricerca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.modulo-ricerca .campo-form {
+    flex: 1;
+    min-width: 160px;
+    margin-bottom: 0;
+}
+
+.titolo-risultati {
+    color: #172b4d;
+    font-size: 16px;
+    margin: 0 0 16px;
+}
+
+.conteggio-aule {
+    background-color: #e0ebfa;
+    color: #1769d2;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    margin-left: 6px;
+}
+
+/* Schede delle aule su due colonne */
+.griglia-aule {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.scheda-aula {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.scheda-aula-testa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.scheda-aula-testa h3 {
+    color: #172b4d;
+    font-size: 17px;
+    margin: 0;
+}
+
+.scheda-aula-luogo {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.scheda-aula-dati {
+    background-color: #f8fafc;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.scheda-aula-dati div {
+    display: flex;
+    justify-content: space-between;
+}
+
+.posti-liberi {
+    color: #15803d;
+}
+
+.posti-esauriti {
+    color: #b91c1c;
+}
+
+.btn-scheda {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-disattivato {
+    background-color: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* =========================================
    PAGINA GESTIONE AULE - MU_6
    ========================================= */
 
