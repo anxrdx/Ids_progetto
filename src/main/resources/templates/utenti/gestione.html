@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/layout :: head('Gestione utenti')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<!-- MU_8: Gestione utenti -->
+<main class="contenuto pagina-gestione">
+
+    <div class="intestazione-pagina">
+        <div>
+            <p class="breadcrumb">AMMINISTRAZIONE / GESTIONE UTENTI</p>
+            <h1>Gestione utenti</h1>
+            <p class="sottotitolo">
+                Cerca gli account, sblocca gli studenti bloccati per no-show e crea gli account dei gestori.
+            </p>
+        </div>
+    </div>
+
+    <div class="barra-azioni">
+        <input type="search" class="campo-ricerca" name="ricerca"
+               placeholder="Cerca per matricola o cognome">
+        <button type="button" class="btn btn-primary">+ Crea account gestore</button>
+    </div>
+
+    <!-- Tabella degli utenti -->
+    <section class="scheda-tabella">
+        <table class="tabella-aule">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Matricola</th>
+                <th>Ruolo</th>
+                <th>No-show</th>
+                <th>Stato</th>
+                <th>Azioni</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr>
+                <td>Luca De Rosa<br><span class="email-utente">l.derosa@studenti.unisa.it</span></td>
+                <td>0512103890</td>
+                <td>Studente</td>
+                <td class="no-show-limite">3 su 3</td>
+                <td><span class="stato stato-bloccato">Bloccato fino al 20/11/2026</span></td>
+                <td>
+                    <button type="button" class="azione-sblocca">Sblocca</button>
+                    <button type="button" class="azione-elimina">Disattiva</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Elena Marino<br><span class="email-utente">e.marino12@studenti.unisa.it</span></td>
+                <td>0512104417</td>
+                <td>Studente</td>
+                <td>1 su 3</td>
+                <td><span class="stato stato-aperta">Attivo</span></td>
+                <td>
+                    <button type="button" class="azione-elimina">Disattiva</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Giuseppe Esposito<br><span class="email-utente">g.esposito@unisa.it</span></td>
+                <td>—</td>
+                <td>Gestore</td>
+                <td>—</td>
+                <td><span class="stato stato-aperta">Attivo</span></td>
+                <td>
+                    <button type="button" class="azione-elimina">Disattiva</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Martina Santoro<br><span class="email-utente">m.santoro7@studenti.unisa.it</span></td>
+                <td>0512105126</td>
+                <td>Studente</td>
+                <td>2 su 3</td>
+                <td><span class="stato stato-aperta">Attivo</span></td>
+                <td>
+                    <button type="button" class="azione-elimina">Disattiva</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Chiara Vivaldi<br><span class="email-utente">c.vivaldi1@studenti.unisa.it</span></td>
+                <td>0512102811</td>
+                <td>Studente</td>
+                <td>0 su 3</td>
+                <td><span class="stato stato-disattivato">Disattivato</span></td>
+                <td>
+                    <button type="button" class="azione-disattivata" disabled>Disattiva</button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+</body>
+</html>
