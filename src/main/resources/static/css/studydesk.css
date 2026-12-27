@@ -493,3 +493,18 @@ body { margin: 0; font-family: Arial, sans-serif; display: flex; min-height: 100
         align-items: stretch;
     }
 }
+
+/* Campo con errore e pulsante-link (MU_9, UC_GS_1) */
+.campo-errato input {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.campo-errato label {
+    color: #b91c1c;
+}
+
+a.btn {
+    display: inline-block;
+    text-decoration: none;
+}
