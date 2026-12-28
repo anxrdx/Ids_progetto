@@ -29,50 +29,58 @@
             Definisci le soglie standard applicate a tutte le aule studio e alle prenotazioni degli studenti.
         </p>
 
+        <!-- Esito del salvataggio (RNF_U_2) o errore di inserimento (RNF_U_3) -->
+        <p th:if="${successo}" th:text="${successo}" class="messaggio-successo">Le modifiche sono state salvate.</p>
+        <p th:if="${errore}" th:text="${errore}" class="messaggio-errore">Messaggio di errore</p>
+
         <!-- I campi sono di testo e non "number": i valori non interi (es. 3,5) devono arrivare
              al sistema, che li segnala come previsto da UC_GS_1 e dai test case TC_GS. -->
-        <form>
+        <form th:action="@{/regole}" method="post">
 
             <div class="griglia-parametri">
 
-                <div class="campo-form">
+                <div class="campo-form" th:classappend="${campoErrato == 'durataMassima'} ? 'campo-errato'">
                     <label for="durataMassima">
                         Durata massima prenotazione <span class="limiti">Min: 1h • Max: 12h</span>
                     </label>
                     <div class="campo-unita">
-                        <input type="text" inputmode="numeric" id="durataMassima" name="durataMassima" value="4">
+                        <input type="text" inputmode="numeric" id="durataMassima" name="durataMassima" value="4"
+                               th:value="${durataMassima}">
                         <span>ore</span>
                     </div>
                     <p class="aiuto-campo">Limite continuativo per singola sessione di studio per utente.</p>
                 </div>
 
-                <div class="campo-form">
+                <div class="campo-form" th:classappend="${campoErrato == 'tempoCheckIn'} ? 'campo-errato'">
                     <label for="tempoCheckIn">
                         Tempo massimo per il check-in <span class="limiti">Min: 5m • Max: 60m</span>
                     </label>
                     <div class="campo-unita">
-                        <input type="text" inputmode="numeric" id="tempoCheckIn" name="tempoCheckIn" value="15">
+                        <input type="text" inputmode="numeric" id="tempoCheckIn" name="tempoCheckIn" value="15"
+                               th:value="${tempoCheckIn}">
                         <span>min</span>
                     </div>
                     <p class="aiuto-campo">Tolleranza oraria prima del rilascio automatico del posto.</p>
                 </div>
 
-                <div class="campo-form">
+                <div class="campo-form" th:classappend="${campoErrato == 'numeroNoShowBlocco'} ? 'campo-errato'">
                     <label for="numeroNoShowBlocco">
                         Numero di no-show prima del blocco <span class="limiti">Min: 1 • Max: 10</span>
                     </label>
                     <div class="campo-unita">
-                        <input type="text" inputmode="numeric" id="numeroNoShowBlocco" name="numeroNoShowBlocco" value="3">
+                        <input type="text" inputmode="numeric" id="numeroNoShowBlocco" name="numeroNoShowBlocco" value="3"
+                               th:value="${numeroNoShowBlocco}">
                     </div>
                     <p class="aiuto-campo">Mancate presenze che portano al blocco dell'account.</p>
                 </div>
 
-                <div class="campo-form">
+                <div class="campo-form" th:classappend="${campoErrato == 'durataBlocco'} ? 'campo-errato'">
                     <label for="durataBlocco">
                         Durata del blocco <span class="limiti">Min: 1 • Max: 30</span>
                     </label>
                     <div class="campo-unita">
-                        <input type="text" inputmode="numeric" id="durataBlocco" name="durataBlocco" value="7">
+                        <input type="text" inputmode="numeric" id="durataBlocco" name="durataBlocco" value="7"
+                               th:value="${durataBlocco}">
                         <span>gg</span>
                     </div>
                     <p class="aiuto-campo">Periodo di interdizione automatica dal portale di prenotazione.</p>
@@ -87,8 +95,9 @@
             </div>
 
             <div class="azioni-form">
-                <button type="reset" class="btn btn-annulla">Annulla</button>
-                <button type="button" class="btn btn-primary">Salva modifiche</button>
+                <!-- "Annulla" (3.a): ricarica la pagina con i valori attuali, senza salvare -->
+                <a th:href="@{/regole}" class="btn btn-annulla">Annulla</a>
+                <button type="submit" class="btn btn-primary">Salva modifiche</button>
             </div>
 
         </form>
