@@ -104,7 +104,8 @@ body { margin: 0; font-family: Arial, sans-serif; display: flex; min-height: 100
     color: #b91c1c;
 }
 
-.btn-scheda {
+/* ".scheda-aula" davanti rende la regola più forte di "a.btn" (display: inline-block) */
+.scheda-aula .btn-scheda {
     display: block;
     text-align: center;
     text-decoration: none;
