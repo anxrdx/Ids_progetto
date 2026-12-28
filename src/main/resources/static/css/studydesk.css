@@ -118,6 +118,219 @@ body { margin: 0; font-family: Arial, sans-serif; display: flex; min-height: 100
 }
 
 /* =========================================
+   PAGINA PRENOTA POSTAZIONE - MU_4
+   (aggiunte da Manuel Picarella)
+   ========================================= */
+
+.link-indietro {
+    display: inline-block;
+    color: #1769d2;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.intestazione-piantina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.intestazione-piantina h1 {
+    color: #172b4d;
+    font-size: 22px;
+    margin: 0;
+}
+
+.intestazione-piantina h1 small {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.riquadro-data {
+    background-color: #f1f5f9;
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.riquadro-data strong {
+    color: #172b4d;
+    text-transform: capitalize;
+}
+
+.messaggio-esito {
+    background-color: white;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0 0 16px;
+    font-weight: bold;
+}
+
+/* Mappa a sinistra, riepilogo a destra */
+.layout-prenotazione {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+}
+
+.testa-mappa {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.testa-mappa h2,
+.riepilogo h2 {
+    color: #172b4d;
+    font-size: 17px;
+    margin: 0 0 4px;
+}
+
+.legenda {
+    font-size: 12px;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.pallino {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin: 0 4px 0 10px;
+    vertical-align: middle;
+}
+
+.pallino-libera { border: 1px solid #94a3b8; background-color: white; }
+.pallino-occupata { background-color: #fecaca; }
+.pallino-selezionata { background-color: #0b3d91; }
+
+/* Cinque postazioni per riga */
+.griglia-postazioni {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.postazione {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.postazione small {
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.postazione-libera {
+    background-color: white;
+    color: #172b4d;
+}
+
+.postazione-libera small { color: #15803d; }
+
+.postazione-libera:hover {
+    border-color: #1769d2;
+}
+
+.postazione-occupata {
+    background-color: #eef2ff;
+    color: #94a3b8;
+}
+
+/* Barrato solo il nome ("Postazione 02"), non la scritta "Occupata" */
+.postazione-occupata > span {
+    text-decoration: line-through;
+}
+
+.postazione-occupata small {
+    color: #b91c1c;
+}
+
+.postazione-selezionata {
+    background-color: #0b3d91;
+    border-color: #0b3d91;
+    color: white;
+}
+
+.piede-mappa {
+    color: #64748b;
+    font-size: 13px;
+    text-align: right;
+    margin: 16px 0 0;
+}
+
+.dati-riepilogo {
+    background-color: #f8fafc;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.dati-riepilogo dt {
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.dati-riepilogo dt:first-child {
+    margin-top: 0;
+}
+
+.dati-riepilogo dd {
+    margin: 2px 0 0;
+    color: #172b4d;
+    font-weight: bold;
+}
+
+.postazione-riepilogo {
+    color: #0b3d91;
+    font-size: 18px;
+}
+
+.promemoria {
+    background-color: #eef2ff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #3730a3;
+}
+
+.btn-largo {
+    width: 100%;
+}
+
+.btn-largo:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.nota-conferma {
+    color: #64748b;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================
    PAGINA GESTIONE AULE - MU_6
    ========================================= */
 
