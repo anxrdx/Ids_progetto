@@ -508,3 +508,22 @@ a.btn {
     display: inline-block;
     text-decoration: none;
 }
+
+
+/* Messaggio di errore sotto il campo (MU_2, RNF_U_3) */
+.errore-campo {
+    color: #b91c1c;
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/* Azioni nella tabella di Gestione utenti (MU_8) */
+.form-ricerca {
+    flex: 1;
+    display: flex;
+}
+
+.form-azione {
+    display: inline;
+}

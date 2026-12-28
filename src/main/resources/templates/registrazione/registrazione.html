@@ -20,45 +20,53 @@
             Inserisci i tuoi dati universitari per accedere al servizio di prenotazione aule studio
         </p>
 
-        <form>
+        <!-- Errore che non riguarda un solo campo (es. salvataggio non riuscito) -->
+        <p th:if="${errore != null and campoErrato == null}" th:text="${errore}" class="messaggio-errore">Errore</p>
+
+        <form th:action="@{/registrazione}" method="post">
 
             <div class="riga-campi">
-                <div class="campo-form">
+                <div class="campo-form" th:classappend="${campoErrato == 'nome'} ? 'campo-errato'">
                     <label for="nome">Nome</label>
-                    <input type="text" id="nome" name="nome" placeholder="Mario" required>
+                    <input type="text" id="nome" name="nome" placeholder="Mario" th:value="${nome}">
+                    <p th:if="${campoErrato == 'nome'}" th:text="${errore}" class="errore-campo"></p>
                 </div>
 
-                <div class="campo-form">
+                <div class="campo-form" th:classappend="${campoErrato == 'cognome'} ? 'campo-errato'">
                     <label for="cognome">Cognome</label>
-                    <input type="text" id="cognome" name="cognome" placeholder="Rossi" required>
+                    <input type="text" id="cognome" name="cognome" placeholder="Rossi" th:value="${cognome}">
+                    <p th:if="${campoErrato == 'cognome'}" th:text="${errore}" class="errore-campo"></p>
                 </div>
             </div>
 
-            <div class="campo-form">
+            <div class="campo-form" th:classappend="${campoErrato == 'matricola'} ? 'campo-errato'">
                 <label for="matricola">Matricola</label>
-                <input type="text" id="matricola" name="matricola" placeholder="0512105432" required>
+                <input type="text" id="matricola" name="matricola" placeholder="0512105432" th:value="${matricola}">
+                <p th:if="${campoErrato == 'matricola'}" th:text="${errore}" class="errore-campo"></p>
             </div>
 
-            <div class="campo-form">
+            <div class="campo-form" th:classappend="${campoErrato == 'email'} ? 'campo-errato'">
                 <label for="email">
                     Email istituzionale <span class="limiti">@studenti.unisa.it</span>
                 </label>
-                <input type="email" id="email" name="email"
-                       placeholder="m.rossi@studenti.unisa.it" required>
+                <input type="text" id="email" name="email"
+                       placeholder="m.rossi@studenti.unisa.it" th:value="${email}">
+                <p th:if="${campoErrato == 'email'}" th:text="${errore}" class="errore-campo"></p>
             </div>
 
-            <div class="campo-form">
+            <div class="campo-form" th:classappend="${campoErrato == 'password'} ? 'campo-errato'">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password">
+                <p th:if="${campoErrato == 'password'}" th:text="${errore}" class="errore-campo"></p>
             </div>
 
-            <div class="campo-form">
+            <div class="campo-form" th:classappend="${campoErrato == 'confermaPassword'} ? 'campo-errato'">
                 <label for="confermaPassword">Conferma password</label>
-                <input type="password" id="confermaPassword" name="confermaPassword" required>
-                <!-- Esempio di errore sotto il campo (RNF_U_3): "Le password non coincidono" -->
+                <input type="password" id="confermaPassword" name="confermaPassword">
+                <p th:if="${campoErrato == 'confermaPassword'}" th:text="${errore}" class="errore-campo"></p>
             </div>
 
-            <button type="button" class="btn btn-primary btn-intero">Registrati →</button>
+            <button type="submit" class="btn btn-primary btn-intero">Registrati →</button>
 
         </form>
 

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/layout :: head('Crea account gestore')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<!-- Creazione dell'account di un Gestore (MU_8, pulsante "Crea account gestore") -->
+<main class="contenuto pagina-gestione">
+
+    <div class="intestazione-pagina">
+        <div>
+            <p class="breadcrumb">AMMINISTRAZIONE / GESTIONE UTENTI / NUOVO GESTORE</p>
+            <h1>Crea account gestore</h1>
+            <p class="sottotitolo">
+                Il gestore accede con l'e-mail e la password indicate e gestisce le aule studio e le chiusure.
+            </p>
+        </div>
+    </div>
+
+    <section class="scheda-form">
+
+        <p th:if="${errore != null and campoErrato == null}" th:text="${errore}" class="messaggio-errore">Errore</p>
+
+        <form th:action="@{/utenti/nuovo-gestore}" method="post">
+
+            <div class="campo-form" th:classappend="${campoErrato == 'nome'} ? 'campo-errato'">
+                <label for="nome">Nome *</label>
+                <input type="text" id="nome" name="nome" th:value="${nome}">
+                <p th:if="${campoErrato == 'nome'}" th:text="${errore}" class="errore-campo"></p>
+            </div>
+
+            <div class="campo-form" th:classappend="${campoErrato == 'cognome'} ? 'campo-errato'">
+                <label for="cognome">Cognome *</label>
+                <input type="text" id="cognome" name="cognome" th:value="${cognome}">
+                <p th:if="${campoErrato == 'cognome'}" th:text="${errore}" class="errore-campo"></p>
+            </div>
+
+            <div class="campo-form" th:classappend="${campoErrato == 'email'} ? 'campo-errato'">
+                <label for="email">Email *</label>
+                <input type="text" id="email" name="email" placeholder="g.esposito@unisa.it" th:value="${email}">
+                <p th:if="${campoErrato == 'email'}" th:text="${errore}" class="errore-campo"></p>
+            </div>
+
+            <div class="campo-form" th:classappend="${campoErrato == 'password'} ? 'campo-errato'">
+                <label for="password">Password * <span class="limiti">almeno 8 caratteri</span></label>
+                <input type="password" id="password" name="password">
+                <p th:if="${campoErrato == 'password'}" th:text="${errore}" class="errore-campo"></p>
+            </div>
+
+            <div class="azioni-form">
+                <a th:href="@{/utenti}" class="btn btn-annulla">Annulla</a>
+                <button type="submit" class="btn btn-primary">Crea account</button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>
