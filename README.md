@@ -13,7 +13,10 @@ Java 21, Spring Boot (MVC, Security, Data JPA), Thymeleaf, MySQL 8, Maven, JUnit
 
 1. Aprire il progetto in IntelliJ scegliendo `pom.xml` ("Open as Project").
    Se Maven dà errore: Settings → Build Tools → Maven → Maven home path = **Bundled (Maven 3)**.
-2. Creare il database eseguendo `src/main/resources/db/studydesk_init.sql` in MySQL Workbench.
+2. Creare il database in MySQL Workbench eseguendo, in quest'ordine,
+   `src/main/resources/db/studydesk_init.sql` (tabelle e regole di sistema) e
+   `src/main/resources/db/studydesk_data.sql` (aule, postazioni, utenti e chiusure di prova).
+   Gli script si possono rieseguire: ricreano il database da zero.
 3. Copiare `src/main/resources/application-dev.properties.example` in
    `application-dev.properties` (stessa cartella) e inserire utente e password del proprio MySQL.
    Questo file è escluso da Git e non va condiviso.
@@ -22,6 +25,22 @@ Java 21, Spring Boot (MVC, Security, Data JPA), Thymeleaf, MySQL 8, Maven, JUnit
 Da terminale: `.\mvnw.cmd clean verify` compila ed esegue tutti i test;
 il report di copertura è in `target/site/jacoco/index.html`.
 
+## Account di prova
+
+Gli utenti di `studydesk_data.sql` hanno tutti la password `Password123!`:
+
+| Utente | E-mail | Ruolo | Stato |
+|---|---|---|---|
+| Antonio Russo | a.russo@unisa.it | Amministratore | Attivo |
+| Giuseppe Esposito | g.esposito@unisa.it | Gestore | Attivo |
+| Mario Rossi | m.rossi@studenti.unisa.it | Studente | Attivo |
+| Sara Bianchi | s.bianchi@studenti.unisa.it | Studente | Attivo |
+| Luca De Rosa | l.derosa@studenti.unisa.it | Studente | Bloccato fino al 20/11/2026 |
+| Chiara Vivaldi | c.vivaldi1@studenti.unisa.it | Studente | Disattivato |
+
+Sono gli utenti di scenari, test case e mock-up del RAD. Il login legge gli utenti dal database:
+Chiara Vivaldi, con account "Disattivato", non riesce ad accedere (RF_GS_2).
+
 ## Struttura e proprietari
 
 Il codice segue i sottosistemi dell'SDD. Ogni package ha un proprietario, che approva le modifiche al proprio codice.
@@ -29,7 +48,7 @@ Il codice segue i sottosistemi dell'SDD. Ogni package ha un proprietario, che ap
 | Package `it.unisa.studydesk.` | Sottosistema (SDD) | Facade (ODD) | Proprietario |
 |---|---|---|---|
 | `config` | Configurazione, filtro di accesso | – | Andrea |
-| `model`, `dao` | Accesso ai Dati | – | Manuel |
+| `model`, `dao` | Accesso ai Dati (UtenteDAO, StudenteDAO, AulaDAO, …) | – | Manuel |
 | `prenotazioni` | Prenotazioni | PrenotazioneService | Manuel |
 | `scadenze` | Scadenze e No-show | ScadenzeService | Manuel |
 | `aule` | Gestione Aule e Chiusure | AulaService, ChiusuraService | Giulia |
@@ -49,3 +68,4 @@ Le pagine Thymeleaf sono in `src/main/resources/templates/<sottosistema>/` e usa
 - Un Controller usa soltanto la facade del proprio sottosistema; una facade usa un altro sottosistema
   soltanto tramite la sua facade (ODD, pattern Facade).
 - I Service ricevono il `Clock` per iniezione e non usano `LocalDateTime.now()`, così i test fissano l'orario.
+  Nei test si usa `TestClockConfig` (src/test/.../config), fisso al 16/11/2026 alle 09:00 come nel Test Plan.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Registrazione')}"></head>
+
+<body>
+
+<!-- MU_2: Registrazione -->
+<main class="pagina-accesso">
+
+    <section class="scheda-accesso">
+
+        <div class="logo-accesso">
+            <span class="logo-nome">StudyDesk</span>
+            <span class="logo-ateneo">UNIVERSITÀ DEGLI STUDI DI SALERNO</span>
+        </div>
+
+        <h1>Crea il tuo account</h1>
+        <p class="sottotitolo-accesso">
+            Inserisci i tuoi dati universitari per accedere al servizio di prenotazione aule studio
+        </p>
+
+        <form>
+
+            <div class="riga-campi">
+                <div class="campo-form">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" placeholder="Mario" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="cognome">Cognome</label>
+                    <input type="text" id="cognome" name="cognome" placeholder="Rossi" required>
+                </div>
+            </div>
+
+            <div class="campo-form">
+                <label for="matricola">Matricola</label>
+                <input type="text" id="matricola" name="matricola" placeholder="0512105432" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="email">
+                    Email istituzionale <span class="limiti">@studenti.unisa.it</span>
+                </label>
+                <input type="email" id="email" name="email"
+                       placeholder="m.rossi@studenti.unisa.it" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="confermaPassword">Conferma password</label>
+                <input type="password" id="confermaPassword" name="confermaPassword" required>
+                <!-- Esempio di errore sotto il campo (RNF_U_3): "Le password non coincidono" -->
+            </div>
+
+            <button type="button" class="btn btn-primary btn-intero">Registrati →</button>
+
+        </form>
+
+        <p class="link-accesso">
+            Hai già un account? <a th:href="@{/login}">Accedi</a>
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

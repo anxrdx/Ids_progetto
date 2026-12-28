@@ -1,20 +1,52 @@
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
+
 <head th:replace="~{fragments/layout :: head('Accedi')}"></head>
+
 <body>
-<!-- Versione provvisoria di MU_1: la grafica definitiva segue il mock-up -->
-<main class="login">
-    <h1>StudyDesk</h1>
-    <p th:if="${param.error}" class="errore">E-mail o password non corrette.</p>
-    <p th:if="${param.logout}" class="successo">Disconnessione effettuata.</p>
-    <form th:action="@{/login}" method="post">
-        <label for="email">E-mail</label>
-        <input type="text" id="email" name="email" required autofocus>
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
-        <button type="submit">Accedi</button>
-    </form>
-    <p>Non hai un account? <a th:href="@{/registrazione}">Registrati</a></p>
+
+<!-- MU_1: Login -->
+<main class="pagina-accesso">
+
+    <section class="scheda-accesso">
+
+        <div class="logo-accesso">
+            <span class="logo-nome">StudyDesk</span>
+            <span class="logo-ateneo">UNIVERSITÀ DI SALERNO</span>
+        </div>
+
+        <h1>Accedi al servizio</h1>
+        <p class="sottotitolo-accesso">
+            Inserisci le tue credenziali istituzionali per accedere alla prenotazione aule studio
+        </p>
+
+        <p th:if="${param.error}" class="messaggio-errore">E-mail o password non corrette.</p>
+        <p th:if="${param.logout}" class="messaggio-successo">Disconnessione effettuata.</p>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="campo-form">
+                <label for="email">Email istituzionale</label>
+                <input type="text" id="email" name="email"
+                       placeholder="m.rossi@studenti.unisa.it" required autofocus>
+            </div>
+
+            <div class="campo-form">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-intero">Accedi</button>
+
+        </form>
+
+        <p class="link-accesso">
+            Non hai un account? <a th:href="@{/registrazione}">Registrati</a>
+        </p>
+
+    </section>
+
 </main>
+
 </body>
 </html>
