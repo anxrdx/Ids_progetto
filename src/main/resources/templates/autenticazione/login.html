@@ -22,6 +22,7 @@
 
         <p th:if="${param.error}" class="messaggio-errore">E-mail o password non corrette.</p>
         <p th:if="${param.logout}" class="messaggio-successo">Disconnessione effettuata.</p>
+        <p th:if="${param.registrato}" class="messaggio-successo">Registrazione completata: ora puoi accedere con la tua e-mail e la password.</p>
 
         <form th:action="@{/login}" method="post">
 

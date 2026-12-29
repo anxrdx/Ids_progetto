@@ -55,6 +55,25 @@ public interface PrenotazioneDAO extends JpaRepository<Prenotazione, Integer> {
                                           @Param("oraFine") LocalTime oraFine,
                                           @Param("stati") Collection<StatoPrenotazione> stati);
 
+    /**
+     * Numero di postazioni dell'aula occupate nella fascia oraria: postazioni con almeno una
+     * prenotazione, in uno degli stati indicati, che si sovrappone alla fascia (ricerca aule, MU_3).
+     */
+    @Query("""
+            select count(distinct p.postazione.idPostazione)
+            from Prenotazione p
+            where p.postazione.aula.idAula = :idAula
+              and p.data = :data
+              and p.stato in :stati
+              and p.oraInizio < :oraFine
+              and p.oraFine > :oraInizio
+            """)
+    long contaPostazioniOccupate(@Param("idAula") Integer idAula,
+                                 @Param("data") LocalDate data,
+                                 @Param("oraInizio") LocalTime oraInizio,
+                                 @Param("oraFine") LocalTime oraFine,
+                                 @Param("stati") Collection<StatoPrenotazione> stati);
+
     /** Prenotazioni di uno studente, dalla più recente: "Le mie prenotazioni" (MU_5, RF_GP_3). */
     List<Prenotazione> findByStudenteIdUtenteOrderByDataDescOraInizioDesc(Integer idStudente);
 

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Cerca aule')}"></head>
+
+<body>
+
+<!-- Menu laterale -->
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<!-- MU_3: Cerca aule -->
+<main class="contenuto pagina-gestione">
+
+    <div class="intestazione-pagina">
+        <div>
+            <p class="breadcrumb">CAMPUS FISCIANO / AULE STUDIO</p>
+            <h1>Cerca aule studio</h1>
+            <p class="sottotitolo">
+                Verifica la disponibilità dei posti e prenota la tua sessione individuale di studio.
+            </p>
+        </div>
+    </div>
+
+    <!-- Modulo di ricerca: invia i dati con GET a /prenotazioni/cerca -->
+    <section class="scheda-form">
+        <form th:action="@{/prenotazioni/cerca}" method="get" class="modulo-ricerca">
+
+            <div class="campo-form">
+                <label for="data">Data prenotazione</label>
+                <input type="date" id="data" name="data" th:value="${data}" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="oraInizio">Ora di inizio</label>
+                <input type="time" id="oraInizio" name="oraInizio" th:value="${oraInizio}" step="1800" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="oraFine">Ora di fine</label>
+                <input type="time" id="oraFine" name="oraFine" th:value="${oraFine}" step="1800" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Cerca</button>
+        </form>
+
+        <!-- Messaggio di errore (dati non validi o fascia troppo lunga) -->
+        <p th:if="${errore}" th:text="${errore}" class="errore">Messaggio di errore</p>
+    </section>
+
+    <!-- Risultati: compaiono solo dopo una ricerca riuscita -->
+    <section th:if="${aule != null}">
+
+        <h2 class="titolo-risultati">
+            Risultati disponibili <span class="conteggio-aule" th:text="${aule.size()} + ' aule'">4 aule</span>
+        </h2>
+
+        <p th:if="${aule.isEmpty()}" class="sottotitolo">
+            Nessuna aula è aperta nella fascia oraria indicata.
+        </p>
+
+        <div class="griglia-aule">
+
+            <!-- Una scheda per ogni aula trovata -->
+            <article class="scheda-aula" th:each="aula : ${aule}">
+
+                <div class="scheda-aula-testa">
+                    <h3 th:text="${aula.nome()}">Aula Studio Falcone e Borsellino</h3>
+                    <span th:if="${aula.chiusa()}" class="stato stato-chiusa">Chiusa</span>
+                    <span th:unless="${aula.chiusa()}" class="stato stato-aperta">Aperta</span>
+                </div>
+
+                <p class="scheda-aula-luogo"
+                   th:text="'Edificio ' + ${aula.edificio()} + ', Piano ' + ${aula.piano()}">Edificio D2, Piano 1</p>
+
+                <div class="scheda-aula-dati">
+                    <div>
+                        <span>Orario di apertura</span>
+                        <strong th:text="${aula.orarioApertura()} + ' - ' + ${aula.orarioChiusura()}">08:30 - 19:30</strong>
+                    </div>
+                    <div>
+                        <span>Disponibilità posti</span>
+                        <strong th:classappend="${aula.prenotabile()} ? 'posti-liberi' : 'posti-esauriti'"
+                                th:text="${aula.postiLiberi()} + '/' + ${aula.postiTotali()} + ' posti disponibili'">
+                            13/20 posti disponibili
+                        </strong>
+                    </div>
+                </div>
+
+                <!-- Aula prenotabile: porta alla piantina (MU_4) con la stessa data e fascia oraria -->
+                <a th:if="${aula.prenotabile()}" class="btn btn-primary btn-scheda"
+                   th:href="@{/prenotazioni/aule/{id}(id=${aula.idAula()}, data=${data}, oraInizio=${oraInizio}, oraFine=${oraFine})}">
+                    Vedi postazioni
+                </a>
+
+                <!-- Aula chiusa o piena: pulsante disattivato -->
+                <span th:unless="${aula.prenotabile()}" class="btn btn-scheda btn-disattivato">Vedi postazioni</span>
+
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>
