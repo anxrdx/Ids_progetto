@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Prenota postazione')}"></head>
+
+<body>
+
+<!-- Menu laterale -->
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<!-- MU_4: Prenota postazione -->
+<main class="contenuto pagina-gestione">
+
+    <!-- Torna alla ricerca con la stessa data e fascia oraria -->
+    <a class="link-indietro"
+       th:href="@{/prenotazioni/cerca(data=${data}, oraInizio=${oraInizio}, oraFine=${oraFine})}">← Torna alle aule</a>
+
+    <!-- Richiesta non valida (es. aula inesistente, data passata): solo il messaggio -->
+    <section th:if="${erroreRichiesta}" class="scheda-form">
+        <p th:text="${erroreRichiesta}" class="errore">Messaggio di errore</p>
+    </section>
+
+    <th:block th:if="${piantina != null}">
+
+        <!-- Intestazione: aula, data e fascia oraria -->
+        <section class="scheda-form intestazione-piantina">
+            <div>
+                <p class="breadcrumb" th:text="${piantina.chiusa()} ? 'AULA CHIUSA IN QUESTA DATA' : 'APERTA • PRENOTAZIONE IMMEDIATA'">
+                    APERTA • PRENOTAZIONE IMMEDIATA
+                </p>
+                <h1>
+                    <span th:text="${piantina.nome()}">Aula Studio Falcone e Borsellino</span>
+                    <small th:text="'— Edificio ' + ${piantina.edificio()} + ', Piano ' + ${piantina.piano()}">— Edificio D2, Piano 1</small>
+                </h1>
+            </div>
+            <div class="riquadro-data">
+                <strong th:text="${#temporals.format(data, 'EEEE d MMMM yyyy')}">mercoledì 18 novembre 2026</strong>
+                <span th:text="${oraInizio} + ' - ' + ${oraFine} + ' (' + ${durata} + ')'">09:00 - 13:00 (4 ore)</span>
+            </div>
+        </section>
+
+        <!-- Esito della conferma: successo (passo 6) o errore (flussi 4.a, 4.b, 5.a) -->
+        <p th:if="${successo}" th:text="${successo}" class="successo messaggio-esito">La prenotazione è stata effettuata.</p>
+        <p th:if="${errore}" th:text="${errore}" class="errore messaggio-esito">Messaggio di errore</p>
+
+        <div class="layout-prenotazione">
+
+            <!-- Mappa delle postazioni -->
+            <section class="scheda-form">
+                <div class="testa-mappa">
+                    <div>
+                        <h2>Mappa delle postazioni</h2>
+                        <p class="sottotitolo">Seleziona una postazione libera per vedere il riepilogo e procedere.</p>
+                    </div>
+                    <div class="legenda">
+                        <span class="pallino pallino-libera"></span> Libera
+                        <span class="pallino pallino-occupata"></span> Occupata
+                        <span class="pallino pallino-selezionata"></span> Selezionata
+                    </div>
+                </div>
+
+                <div class="griglia-postazioni">
+                    <th:block th:each="postazione : ${piantina.postazioni()}">
+
+                        <!-- Selezionata: quella che lo studente ha cliccato -->
+                        <div th:if="${postazioneScelta != null and postazioneScelta.idPostazione() == postazione.idPostazione()}"
+                             class="postazione postazione-selezionata">
+                            <span>Postazione <span th:text="${postazione.numeroDueCifre()}">09</span></span>
+                            <small>Selezionata</small>
+                        </div>
+
+                        <!-- Libera (e non selezionata): è un link che la seleziona -->
+                        <a th:if="${postazione.libera() and !piantina.chiusa()
+                                    and (postazioneScelta == null or postazioneScelta.idPostazione() != postazione.idPostazione())}"
+                           class="postazione postazione-libera"
+                           th:href="@{/prenotazioni/aule/{id}(id=${piantina.idAula()}, data=${data}, oraInizio=${oraInizio},
+                                     oraFine=${oraFine}, idPostazione=${postazione.idPostazione()})}">
+                            <span>Postazione <span th:text="${postazione.numeroDueCifre()}">01</span></span>
+                            <small>Libera</small>
+                        </a>
+
+                        <!-- Occupata (o aula chiusa): non si può cliccare -->
+                        <div th:if="${!postazione.libera() or piantina.chiusa()}" class="postazione postazione-occupata">
+                            <span>Postazione <span th:text="${postazione.numeroDueCifre()}">02</span></span>
+                            <small th:text="${piantina.chiusa()} ? 'Aula chiusa' : 'Occupata'">Occupata</small>
+                        </div>
+
+                    </th:block>
+                </div>
+
+                <p class="piede-mappa"
+                   th:text="${piantina.postiLiberi()} + ' postazioni libere su ' + ${piantina.postiTotali()} + ' totali'">
+                    13 postazioni libere su 20 totali
+                </p>
+            </section>
+
+            <!-- Riepilogo e conferma -->
+            <aside class="scheda-form riepilogo">
+                <h2>Riepilogo prenotazione</h2>
+                <p class="sottotitolo">Verifica i dati della sessione prima di confermarla.</p>
+
+                <dl class="dati-riepilogo">
+                    <dt>Aula</dt>
+                    <dd th:text="${piantina.nome()}">Aula Studio Falcone e Borsellino</dd>
+
+                    <dt>Posizione</dt>
+                    <dd th:text="'Edificio ' + ${piantina.edificio()} + ', Piano ' + ${piantina.piano()}">Edificio D2, Piano 1</dd>
+
+                    <dt>Postazione selezionata</dt>
+                    <dd th:if="${postazioneScelta != null}" class="postazione-riepilogo"
+                        th:text="'Postazione ' + ${postazioneScelta.numeroDueCifre()}">Postazione 09</dd>
+                    <dd th:unless="${postazioneScelta != null}">Nessuna: clicca una postazione libera</dd>
+
+                    <dt>Data</dt>
+                    <dd th:text="${#temporals.format(data, 'dd/MM/yyyy')}">18/11/2026</dd>
+
+                    <dt>Orario</dt>
+                    <dd th:text="${oraInizio} + ' - ' + ${oraFine}">09:00 - 13:00</dd>
+
+                    <dt>Durata</dt>
+                    <dd th:text="${durata}">4 ore</dd>
+                </dl>
+
+                <p class="promemoria"
+                   th:text="'Ricorda: il check-in con “Sono arrivato” sarà disponibile nei primi '
+                            + ${piantina.minutiCheckIn()} + ' minuti.'">
+                    Ricorda: il check-in con “Sono arrivato” sarà disponibile nei primi 15 minuti.
+                </p>
+
+                <!-- Invio della conferma: POST a /prenotazioni/conferma con tutti i dati -->
+                <form th:action="@{/prenotazioni/conferma}" method="post">
+                    <input type="hidden" name="idAula" th:value="${piantina.idAula()}">
+                    <input type="hidden" name="data" th:value="${data}">
+                    <input type="hidden" name="oraInizio" th:value="${oraInizio}">
+                    <input type="hidden" name="oraFine" th:value="${oraFine}">
+                    <input th:if="${postazioneScelta != null}" type="hidden" name="idPostazione"
+                           th:value="${postazioneScelta.idPostazione()}">
+
+                    <button type="submit" class="btn btn-primary btn-largo"
+                            th:disabled="${postazioneScelta == null}">Conferma prenotazione ✓</button>
+                </form>
+                <p class="nota-conferma">La prenotazione verrà salvata in “Le mie prenotazioni”.</p>
+            </aside>
+
+        </div>
+    </th:block>
+
+</main>
+
+</body>
+</html>

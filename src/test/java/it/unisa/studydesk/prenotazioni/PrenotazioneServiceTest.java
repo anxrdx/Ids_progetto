@@ -24,6 +24,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 import it.unisa.studydesk.aule.AulaService;
 import it.unisa.studydesk.config.TestClockConfig;
 import it.unisa.studydesk.dao.PrenotazioneDAO;
+import it.unisa.studydesk.dao.StudenteDAO;
 import it.unisa.studydesk.model.Aula;
 import it.unisa.studydesk.model.StatoPrenotazione;
 import it.unisa.studydesk.regole.RegoleSistemaService;
@@ -44,6 +45,9 @@ class PrenotazioneServiceTest {
     private PrenotazioneDAO prenotazioneDAO;
 
     @Mock
+    private StudenteDAO studenteDAO;
+
+    @Mock
     private AulaService aulaService;
 
     @Mock
@@ -57,7 +61,9 @@ class PrenotazioneServiceTest {
         VerificaDatiRichiesta verificaDati = new VerificaDatiRichiesta(TestClockConfig.CLOCK_FISSO);
         VerificaDurataMassima verificaDurata = new VerificaDurataMassima(regoleSistemaService);
 
-        prenotazioneService = new PrenotazioneService(prenotazioneDAO, aulaService, verificaDati, verificaDurata);
+        // La ricerca usa solo queste due verifiche; la lista completa la prova PrenotaPostazioneTest
+        prenotazioneService = new PrenotazioneService(prenotazioneDAO, studenteDAO, aulaService,
+                regoleSistemaService, List.of(verificaDati, verificaDurata), verificaDati, verificaDurata);
     }
 
     /** Crea un'aula con id (l'id di solito lo assegna il database, qui lo impostiamo a mano). */

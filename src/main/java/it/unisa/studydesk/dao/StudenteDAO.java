@@ -26,6 +26,14 @@ public interface StudenteDAO extends JpaRepository<Studente, Integer> {
     @Query("select s from Studente s where s.idUtente = :idStudente")
     Optional<Studente> findByIdPerAggiornamento(@Param("idStudente") Integer idStudente);
 
+    /**
+     * Come findByIdPerAggiornamento, ma cerca lo studente per e-mail: è il dato che il login
+     * mette a disposizione del Controller (Authentication.getName()).
+     */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select s from Studente s where s.email = :email")
+    Optional<Studente> findByEmailPerAggiornamento(@Param("email") String email);
+
     /** Studenti bloccati il cui blocco è terminato prima dell'istante indicato (Scheduler). */
     List<Studente> findByStatoAndFineBloccoBefore(StatoUtente stato, LocalDateTime istante);
 }

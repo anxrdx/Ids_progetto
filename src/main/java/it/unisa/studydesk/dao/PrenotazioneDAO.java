@@ -74,6 +74,48 @@ public interface PrenotazioneDAO extends JpaRepository<Prenotazione, Integer> {
                                  @Param("oraFine") LocalTime oraFine,
                                  @Param("stati") Collection<StatoPrenotazione> stati);
 
+    /**
+     * Id delle postazioni dell'aula occupate nella fascia oraria: servono alla piantina (MU_4)
+     * per mostrare ogni postazione come "Libera" o "Occupata".
+     */
+    @Query("""
+            select distinct p.postazione.idPostazione
+            from Prenotazione p
+            where p.postazione.aula.idAula = :idAula
+              and p.data = :data
+              and p.stato in :stati
+              and p.oraInizio < :oraFine
+              and p.oraFine > :oraInizio
+            """)
+    List<Integer> trovaPostazioniOccupate(@Param("idAula") Integer idAula,
+                                          @Param("data") LocalDate data,
+                                          @Param("oraInizio") LocalTime oraInizio,
+                                          @Param("oraFine") LocalTime oraFine,
+                                          @Param("stati") Collection<StatoPrenotazione> stati);
+
+    /**
+     * Prenotazioni dello studente, in uno degli stati indicati, che si sovrappongono alla fascia oraria.
+     * Serve a mostrare la prenotazione già esistente (UC_GP_1, flusso 4.b).
+     * "join fetch" carica insieme postazione e aula, così il messaggio può indicarle.
+     */
+    @Query("""
+            select p
+            from Prenotazione p
+              join fetch p.postazione po
+              join fetch po.aula
+            where p.studente.idUtente = :idStudente
+              and p.data = :data
+              and p.stato in :stati
+              and p.oraInizio < :oraFine
+              and p.oraFine > :oraInizio
+            order by p.oraInizio
+            """)
+    List<Prenotazione> trovaSovrapposteStudente(@Param("idStudente") Integer idStudente,
+                                                @Param("data") LocalDate data,
+                                                @Param("oraInizio") LocalTime oraInizio,
+                                                @Param("oraFine") LocalTime oraFine,
+                                                @Param("stati") Collection<StatoPrenotazione> stati);
+
     /** Prenotazioni di uno studente, dalla più recente: "Le mie prenotazioni" (MU_5, RF_GP_3). */
     List<Prenotazione> findByStudenteIdUtenteOrderByDataDescOraInizioDesc(Integer idStudente);
 
