@@ -57,9 +57,20 @@ public class ChiusuraService {
      *
      * @return numero di prenotazioni annullate
      */
+
     @Transactional
     public int chiudiAula(Integer idAula, LocalDate data, String motivo) {
-        validaAulaEData(idAula, data);
+
+        // 1. Verifica che tutti i campi obbligatori siano presenti
+        if (idAula == null) {
+            throw new IllegalArgumentException(
+                    "Devi selezionare un'aula.");
+        }
+
+        if (data == null) {
+            throw new IllegalArgumentException(
+                    "Devi indicare una data.");
+        }
 
         if (motivo == null || motivo.isBlank()) {
             throw new IllegalArgumentException(
@@ -71,30 +82,43 @@ public class ChiusuraService {
                     "Il motivo non può superare 255 caratteri.");
         }
 
+        // 2. Verifica che la data non sia passata
+        if (data.isBefore(LocalDate.now(clock))) {
+            throw new IllegalArgumentException(
+                    "Non è possibile chiudere un'aula per una data passata.");
+        }
+
+        // 3. Verifica che l'aula esista
         Aula aula = aulaDAO.findById(idAula)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "L'aula selezionata non esiste."));
 
+        // 4. Verifica che non esista già una chiusura
         if (chiusuraDAO.existsByAulaIdAulaAndData(idAula, data)) {
             throw new IllegalArgumentException(
                     "L'aula risulta già chiusa nella data selezionata.");
         }
 
+        // 5. Recupera le prenotazioni ancora attive
         List<Prenotazione> prenotazioni = prenotazioneDAO
                 .findByPostazioneAulaIdAulaAndDataAndStatoIn(
                         idAula, data, StatoPrenotazione.ATTIVE);
 
+        // 6. Registra la chiusura
         Chiusura chiusura = new Chiusura(aula, data, motivo.trim());
         chiusuraDAO.save(chiusura);
 
+        // 7. Annulla le prenotazioni attive
         for (Prenotazione prenotazione : prenotazioni) {
             prenotazione.setStato(StatoPrenotazione.ANNULLATA);
         }
 
         prenotazioneDAO.saveAll(prenotazioni);
 
+        // 8. Restituisce il numero di prenotazioni annullate
         return prenotazioni.size();
     }
+
 
     /**
      * Restituisce le chiusure programmate dalla data corrente in poi.
