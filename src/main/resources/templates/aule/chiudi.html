@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
@@ -21,50 +22,83 @@
         </div>
     </div>
 
-    <!-- Modulo per la chiusura -->
+    <div class="messaggio successo" th:if="${successo}" th:text="${successo}">
+    </div>
+
+    <div class="messaggio errore" th:if="${errore}" th:text="${errore}">
+    </div>
+
     <section class="scheda-form">
 
-        <form>
+        <form th:action="@{/aule/chiusure/anteprima}" method="post">
 
             <div class="campo-form">
-                <label for="aula">Aula *</label>
-                <select id="aula" name="aula" required>
+                <label for="idAula">Aula *</label>
+                <select id="idAula" name="idAula" required>
                     <option value="">Seleziona un'aula</option>
-                    <option value="1">Aula Studio Falcone e Borsellino – Edificio D2, Piano 1</option>
-                    <option value="2">Biblioteca Scientifica – Sala Studio A – Edificio F, Piano Terra</option>
-                    <option value="3">Aula Studio Informatica – Edificio F2, Piano 2</option>
-                    <option value="4">Aula Studio Umanistica – Edificio C1, Piano Terra</option>
-                    <option value="5">Aula Studio Ingegneria – Edificio E1, Piano 1</option>
+                    <option th:each="aula : ${aule}"
+                            th:value="${aula.idAula}"
+                            th:text="${aula.nome + ' - Edificio ' + aula.edificio
+                                + ', Piano ' + aula.piano}"
+                            th:selected="${idAulaSelezionata != null
+                                and idAulaSelezionata == aula.idAula}">
+                    </option>
                 </select>
             </div>
 
             <div class="campo-form">
                 <label for="data">Data *</label>
-                <input type="date" id="data" name="data" required>
+                <input type="date" id="data" name="data" required
+                       th:value="${dataSelezionata}">
             </div>
 
             <div class="campo-form">
                 <label for="motivo">Motivo *</label>
                 <input type="text" id="motivo" name="motivo"
-                       placeholder="Es. Lavori di manutenzione" required>
-            </div>
-
-            <div class="avviso-chiusura">
-                Ci sono 18 prenotazioni attive che verranno annullate
+                       maxlength="255"
+                       placeholder="Es. Lavori di manutenzione"
+                       required th:value="${motivoSelezionato}">
             </div>
 
             <div class="azioni-form">
                 <button type="reset" class="btn btn-annulla">Annulla</button>
-                <button type="button" class="btn btn-conferma">
-                    Conferma chiusura
+                <button type="submit" class="btn btn-conferma">
+                    Verifica prenotazioni
                 </button>
             </div>
 
         </form>
 
+        <div th:if="${mostraConferma}" class="avviso-chiusura">
+            <p>
+                Sono presenti
+                <strong th:text="${numeroPrenotazioni}">0</strong>
+                prenotazioni attive che verranno annullate.
+            </p>
+
+            <p>Vuoi confermare la chiusura dell'aula?</p>
+
+            <form th:action="@{/aule/chiusure/conferma}" method="post">
+                <input type="hidden" name="idAula"
+                       th:value="${idAulaSelezionata}">
+                <input type="hidden" name="data"
+                       th:value="${dataSelezionata}">
+                <input type="hidden" name="motivo"
+                       th:value="${motivoSelezionato}">
+
+                <div class="azioni-form">
+                    <a th:href="@{/aule/chiusure}" class="btn btn-annulla">
+                        Annulla
+                    </a>
+                    <button type="submit" class="btn btn-conferma">
+                        Conferma chiusura
+                    </button>
+                </div>
+            </form>
+        </div>
+
     </section>
 
-    <!-- Tabella delle chiusure programmate -->
     <section class="scheda-form chiusure-programmate">
 
         <h2>Chiusure programmate</h2>
@@ -80,22 +114,14 @@
                 </thead>
 
                 <tbody>
-                <tr>
-                    <td>Aula Studio Umanistica</td>
-                    <td>18/11/2026</td>
-                    <td>Lavori di sanificazione</td>
+                <tr th:each="chiusura : ${chiusure}">
+                    <td th:text="${chiusura.aula.nome}"></td>
+                    <td th:text="${#temporals.format(chiusura.data, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${chiusura.motivo}"></td>
                 </tr>
 
-                <tr>
-                    <td>Aula Studio Informatica</td>
-                    <td>27/11/2026</td>
-                    <td>Sostituzione arredi</td>
-                </tr>
-
-                <tr>
-                    <td>Biblioteca Scientifica – Sala Studio A</td>
-                    <td>08/12/2026</td>
-                    <td>Chiusura festiva</td>
+                <tr th:if="${#lists.isEmpty(chiusure)}">
+                    <td colspan="3">Non ci sono chiusure programmate.</td>
                 </tr>
                 </tbody>
             </table>
