@@ -21,10 +21,17 @@
         </div>
     </div>
 
+    <!-- Esito delle operazioni (RNF_U_2) -->
+    <p th:if="${successo}" th:text="${successo}" class="messaggio-successo">Operazione completata.</p>
+    <p th:if="${errore}" th:text="${errore}" class="messaggio-errore">Errore</p>
+
     <div class="barra-azioni">
-        <input type="search" class="campo-ricerca" name="ricerca"
-               placeholder="Cerca per matricola o cognome">
-        <button type="button" class="btn btn-primary">+ Crea account gestore</button>
+        <!-- Ricerca per matricola o cognome: si avvia premendo Invio -->
+        <form th:action="@{/utenti}" method="get" class="form-ricerca">
+            <input type="search" class="campo-ricerca" name="ricerca" th:value="${ricerca}"
+                   placeholder="Cerca per matricola o cognome">
+        </form>
+        <a th:href="@{/utenti/nuovo-gestore}" class="btn btn-primary">+ Crea account gestore</a>
     </div>
 
     <!-- Tabella degli utenti -->
@@ -42,59 +49,54 @@
             </thead>
 
             <tbody>
-            <tr>
-                <td>Luca De Rosa<br><span class="email-utente">l.derosa@studenti.unisa.it</span></td>
-                <td>0512103890</td>
-                <td>Studente</td>
-                <td class="no-show-limite">3 su 3</td>
-                <td><span class="stato stato-bloccato">Bloccato fino al 20/11/2026</span></td>
-                <td>
-                    <button type="button" class="azione-sblocca">Sblocca</button>
-                    <button type="button" class="azione-elimina">Disattiva</button>
-                </td>
+            <tr th:if="${#lists.isEmpty(utenti)}">
+                <td colspan="6">Nessun utente corrisponde alla ricerca.</td>
             </tr>
 
-            <tr>
-                <td>Elena Marino<br><span class="email-utente">e.marino12@studenti.unisa.it</span></td>
-                <td>0512104417</td>
-                <td>Studente</td>
-                <td>1 su 3</td>
-                <td><span class="stato stato-aperta">Attivo</span></td>
-                <td>
-                    <button type="button" class="azione-elimina">Disattiva</button>
-                </td>
-            </tr>
+            <tr th:each="utente : ${utenti}"
+                th:with="studente=${utente.ruolo.name() == 'STUDENTE'}">
 
-            <tr>
-                <td>Giuseppe Esposito<br><span class="email-utente">g.esposito@unisa.it</span></td>
-                <td>—</td>
-                <td>Gestore</td>
-                <td>—</td>
-                <td><span class="stato stato-aperta">Attivo</span></td>
                 <td>
-                    <button type="button" class="azione-elimina">Disattiva</button>
+                    <span th:text="${utente.nome + ' ' + utente.cognome}">Luca De Rosa</span><br>
+                    <span class="email-utente" th:text="${utente.email}">l.derosa@studenti.unisa.it</span>
                 </td>
-            </tr>
 
-            <tr>
-                <td>Martina Santoro<br><span class="email-utente">m.santoro7@studenti.unisa.it</span></td>
-                <td>0512105126</td>
-                <td>Studente</td>
-                <td>2 su 3</td>
-                <td><span class="stato stato-aperta">Attivo</span></td>
-                <td>
-                    <button type="button" class="azione-elimina">Disattiva</button>
+                <td th:text="${utente.matricola != null} ? ${utente.matricola} : '—'">0512103890</td>
+
+                <td th:switch="${utente.ruolo.name()}">
+                    <span th:case="'STUDENTE'">Studente</span>
+                    <span th:case="'GESTORE'">Gestore</span>
+                    <span th:case="'AMMINISTRATORE'">Amministratore</span>
                 </td>
-            </tr>
 
-            <tr>
-                <td>Chiara Vivaldi<br><span class="email-utente">c.vivaldi1@studenti.unisa.it</span></td>
-                <td>0512102811</td>
-                <td>Studente</td>
-                <td>0 su 3</td>
-                <td><span class="stato stato-disattivato">Disattivato</span></td>
+                <td th:if="${studente}"
+                    th:classappend="${utente.numeroNoShow >= sogliaNoShow} ? 'no-show-limite'"
+                    th:text="${utente.numeroNoShow + ' su ' + sogliaNoShow}">3 su 3</td>
+                <td th:unless="${studente}">—</td>
+
+                <td th:switch="${utente.stato.name()}">
+                    <span th:case="'ATTIVO'" class="stato stato-aperta">Attivo</span>
+                    <span th:case="'BLOCCATO'" class="stato stato-bloccato"
+                          th:text="${studente and utente.fineBlocco != null}
+                                   ? 'Bloccato fino al ' + ${#temporals.format(utente.fineBlocco, 'dd/MM/yyyy')}
+                                   : 'Bloccato'">Bloccato fino al 20/11/2026</span>
+                    <span th:case="'DISATTIVATO'" class="stato stato-disattivato">Disattivato</span>
+                </td>
+
                 <td>
-                    <button type="button" class="azione-disattivata" disabled>Disattiva</button>
+                    <form th:if="${utente.stato.name() == 'BLOCCATO'}"
+                          th:action="@{/utenti/{id}/sblocca(id=${utente.idUtente})}" method="post" class="form-azione">
+                        <button type="submit" class="azione-sblocca">Sblocca</button>
+                    </form>
+
+                    <form th:if="${utente.stato.name() != 'DISATTIVATO'}"
+                          th:action="@{/utenti/{id}/disattiva(id=${utente.idUtente})}" method="post" class="form-azione"
+                          onsubmit="return confirm('Disattivare questo account? L\'utente non potrà più accedere.');">
+                        <button type="submit" class="azione-elimina">Disattiva</button>
+                    </form>
+
+                    <button th:if="${utente.stato.name() == 'DISATTIVATO'}"
+                            type="button" class="azione-disattivata" disabled>Disattiva</button>
                 </td>
             </tr>
             </tbody>

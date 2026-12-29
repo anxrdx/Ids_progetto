@@ -10,6 +10,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Se il MySQL di prova non parte, il job si ferma dopo 15 minuti invece di 45
+    timeout-minutes: 15
 
     services:
       mysql:
@@ -19,8 +21,8 @@ jobs:
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h localhost -proot"
-          --health-interval=10s --health-timeout=5s --health-retries=10
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=20
 
     steps:
       - uses: actions/checkout@v4
