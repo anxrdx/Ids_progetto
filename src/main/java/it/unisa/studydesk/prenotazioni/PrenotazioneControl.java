@@ -22,7 +22,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
  * <ol>
  *   <li>GET  /prenotazioni/aule/5?data=...&amp;oraInizio=...&amp;oraFine=...  → piantina;</li>
  *   <li>GET  stessa pagina con &amp;idPostazione=... → la postazione cliccata compare nel riepilogo;</li>
- *   <li>POST /prenotazioni/conferma → prenotazione, poi si torna alla piantina con l'esito.</li>
+ *   <li>POST /prenotazioni/conferma → prenotazione; se riesce si va a Le mie prenotazioni (MU_5),
+ *       altrimenti si torna alla piantina aggiornata con il messaggio.</li>
  * </ol>
  *
  * <p>Proprietario: Manuel Picarella.</p>
@@ -86,9 +87,9 @@ public class PrenotazioneControl {
                 // autenticazione.getName() è l'e-mail con cui lo studente ha fatto login
                 prenotazioneService.prenota(autenticazione.getName(), idPostazione, data, oraInizio, oraFine);
 
-                // Passo 6: conferma
-                redirectAttributes.addFlashAttribute("successo",
-                        "La prenotazione è stata effettuata: la trovi in “Le mie prenotazioni”.");
+                // Passo 6: conferma, poi la prenotazione si mostra in "Le mie prenotazioni" (MU_5)
+                redirectAttributes.addFlashAttribute("successo", "La prenotazione è stata effettuata.");
+                return "redirect:/prenotazioni/mie";
 
             } catch (PrenotazioneNonValidaException e) {
                 // Flussi 4.a e 4.b (e le altre verifiche): messaggio della verifica che non è passata
@@ -101,7 +102,7 @@ public class PrenotazioneControl {
             }
         }
 
-        // Si torna alla piantina, che viene ricaricata e quindi è aggiornata (flusso 4.a2).
+        // In caso di errore si torna alla piantina, che viene ricaricata e quindi è aggiornata (flusso 4.a2).
         // I valori sotto diventano l'indirizzo: /prenotazioni/aule/5?data=...&oraInizio=...&oraFine=...
         redirectAttributes.addAttribute("idAula", idAula);
         redirectAttributes.addAttribute("data", data.toString());

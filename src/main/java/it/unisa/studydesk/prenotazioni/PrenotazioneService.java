@@ -1,9 +1,13 @@
 package it.unisa.studydesk.prenotazioni;
 
+import java.time.Clock;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -16,6 +20,7 @@ import it.unisa.studydesk.model.Aula;
 import it.unisa.studydesk.model.Postazione;
 import it.unisa.studydesk.model.Prenotazione;
 import it.unisa.studydesk.model.StatoPrenotazione;
+import it.unisa.studydesk.model.StatoUtente;
 import it.unisa.studydesk.model.Studente;
 import it.unisa.studydesk.regole.RegoleSistemaService;
 
@@ -42,6 +47,11 @@ public class PrenotazioneService {
     private final VerificaDatiRichiesta verificaDatiRichiesta;
     private final VerificaDurataMassima verificaDurataMassima;
 
+    /** Orologio iniettato da Spring: serve a sapere "adesso" per check-in e disdetta. */
+    private final Clock clock;
+
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
     /**
      * Spring passa da solo tutti questi oggetti al costruttore (iniezione delle dipendenze).
      * Per "List<VerificaPrenotazione>" Spring cerca tutte le classi @Component che implementano
@@ -53,7 +63,8 @@ public class PrenotazioneService {
                                RegoleSistemaService regoleSistemaService,
                                List<VerificaPrenotazione> verifiche,
                                VerificaDatiRichiesta verificaDatiRichiesta,
-                               VerificaDurataMassima verificaDurataMassima) {
+                               VerificaDurataMassima verificaDurataMassima,
+                               Clock clock) {
         this.prenotazioneDAO = prenotazioneDAO;
         this.studenteDAO = studenteDAO;
         this.aulaService = aulaService;
@@ -61,6 +72,7 @@ public class PrenotazioneService {
         this.verifiche = verifiche;
         this.verificaDatiRichiesta = verificaDatiRichiesta;
         this.verificaDurataMassima = verificaDurataMassima;
+        this.clock = clock;
     }
 
     /**
@@ -190,6 +202,157 @@ public class PrenotazioneService {
         Prenotazione prenotazione =
                 new Prenotazione(studente, postazione, data, oraInizio, oraFine, scadenzaCheckIn);
         return prenotazioneDAO.save(prenotazione);
+    }
+
+    /**
+     * Le mie prenotazioni (RF_GP_3, MU_5): le prenotazioni dello studente divise in
+     * "in corso", "prossime" e "storico", con il contatore di no-show.
+     *
+     * <p>Come si decide il gruppo, guardando "adesso":</p>
+     * <ul>
+     *   <li>in corso: attiva ("In attesa di check-in" o "Confermata") e adesso è tra inizio e fine;</li>
+     *   <li>prossime: attiva e non ancora iniziata;</li>
+     *   <li>storico: tutto il resto (finita, scaduta o annullata).</li>
+     * </ul>
+     */
+    @Transactional(readOnly = true)
+    public LeMiePrenotazioni getLeMiePrenotazioni(String emailStudente) {
+        Studente studente = studenteDAO.findByEmail(emailStudente)
+                .orElseThrow(() -> new PrenotazioneNonValidaException("Solo uno studente ha delle prenotazioni."));
+        LocalDateTime adesso = LocalDateTime.now(clock);
+
+        PrenotazioneRiga inCorso = null;
+        List<PrenotazioneRiga> prossime = new ArrayList<>();
+        List<PrenotazioneRiga> storico = new ArrayList<>();
+
+        // Il DAO le restituisce dalla più recente alla più vecchia
+        for (Prenotazione prenotazione : prenotazioneDAO.findByStudenteIdUtenteOrderByDataDescOraInizioDesc(
+                studente.getIdUtente())) {
+
+            LocalDateTime inizio = LocalDateTime.of(prenotazione.getData(), prenotazione.getOraInizio());
+            LocalDateTime fine = LocalDateTime.of(prenotazione.getData(), prenotazione.getOraFine());
+            boolean attiva = StatoPrenotazione.ATTIVE.contains(prenotazione.getStato());
+            PrenotazioneRiga riga = creaRiga(prenotazione, adesso);
+
+            if (attiva && !adesso.isBefore(inizio) && adesso.isBefore(fine)) {
+                inCorso = riga;
+            } else if (attiva && adesso.isBefore(inizio)) {
+                prossime.add(riga);
+            } else {
+                storico.add(riga);
+            }
+        }
+
+        // Le prossime si mostrano dalla più vicina: si gira l'ordine del DAO
+        Collections.reverse(prossime);
+
+        LocalDateTime fineBlocco = null;
+        if (studente.getStato() == StatoUtente.BLOCCATO) {
+            fineBlocco = studente.getFineBlocco();
+        }
+
+        return new LeMiePrenotazioni(studente.getMatricola(), inCorso, prossime, storico,
+                studente.getNumeroNoShow(), regoleSistemaService.getNumeroNoShowBlocco(),
+                regoleSistemaService.getDurataBlocco(), fineBlocco);
+    }
+
+    /**
+     * Disdetta (RF_GP_3): la prenotazione passa da "In attesa di check-in" ad "Annullata"
+     * e la postazione torna libera.
+     *
+     * <p>Si può disdire solo una propria prenotazione ancora in attesa di check-in, e non dopo
+     * il termine per il check-in (altrimenti si eviterebbe il no-show disdicendo in ritardo).</p>
+     *
+     * @throws PrenotazioneNonValidaException se la prenotazione non è dello studente o non è disdicibile
+     */
+    @Transactional
+    public void disdici(String emailStudente, int idPrenotazione) {
+        Prenotazione prenotazione = prenotazioneDelloStudente(emailStudente, idPrenotazione);
+        LocalDateTime adesso = LocalDateTime.now(clock);
+
+        boolean inAttesa = prenotazione.getStato() == StatoPrenotazione.IN_ATTESA_DI_CHECK_IN;
+        if (!inAttesa || adesso.isAfter(prenotazione.getScadenzaCheckIn())) {
+            throw new PrenotazioneNonValidaException(
+                    "Puoi disdire solo una prenotazione ancora in attesa di check-in.");
+        }
+
+        // Aggiornamento condizionale (SDD): se nel frattempo lo Scheduler l'ha fatta scadere, 0 righe
+        int aggiornate = prenotazioneDAO.aggiornaStatoSe(idPrenotazione,
+                StatoPrenotazione.IN_ATTESA_DI_CHECK_IN, StatoPrenotazione.ANNULLATA);
+        if (aggiornate == 0) {
+            throw new PrenotazioneNonValidaException(
+                    "Puoi disdire solo una prenotazione ancora in attesa di check-in.");
+        }
+    }
+
+    /**
+     * Check-in con il pulsante "Sono arrivato" (RF_GP_4): possibile dall'inizio della prenotazione
+     * fino al termine per il check-in; la prenotazione passa a "Confermata".
+     *
+     * @throws PrenotazioneNonValidaException se è troppo presto, troppo tardi o la prenotazione
+     *                                        non è più in attesa di check-in
+     */
+    @Transactional
+    public void checkIn(String emailStudente, int idPrenotazione) {
+        Prenotazione prenotazione = prenotazioneDelloStudente(emailStudente, idPrenotazione);
+        LocalDateTime adesso = LocalDateTime.now(clock);
+        LocalDateTime inizio = LocalDateTime.of(prenotazione.getData(), prenotazione.getOraInizio());
+
+        // 1. Deve essere ancora in attesa di check-in
+        if (prenotazione.getStato() != StatoPrenotazione.IN_ATTESA_DI_CHECK_IN) {
+            throw new PrenotazioneNonValidaException("Questa prenotazione non è in attesa di check-in.");
+        }
+
+        // 2. Non prima dell'inizio
+        if (adesso.isBefore(inizio)) {
+            throw new PrenotazioneNonValidaException("Il check-in sarà disponibile dalle "
+                    + prenotazione.getOraInizio() + " del " + prenotazione.getData().format(FORMATO_DATA) + ".");
+        }
+
+        // 3. Non dopo il termine per il check-in
+        if (adesso.isAfter(prenotazione.getScadenzaCheckIn())) {
+            throw new PrenotazioneNonValidaException("Il tempo per il check-in è scaduto alle "
+                    + prenotazione.getScadenzaCheckIn().toLocalTime() + ".");
+        }
+
+        // 4. Aggiornamento condizionale (SDD): se lo Scheduler è arrivato prima, 0 righe
+        int aggiornate = prenotazioneDAO.aggiornaStatoSe(idPrenotazione,
+                StatoPrenotazione.IN_ATTESA_DI_CHECK_IN, StatoPrenotazione.CONFERMATA);
+        if (aggiornate == 0) {
+            throw new PrenotazioneNonValidaException("Il tempo per il check-in è scaduto.");
+        }
+    }
+
+    /** La prenotazione con l'id indicato, solo se appartiene allo studente che ha fatto login. */
+    private Prenotazione prenotazioneDelloStudente(String emailStudente, int idPrenotazione) {
+        Prenotazione prenotazione = prenotazioneDAO.findById(idPrenotazione)
+                .orElseThrow(() -> new PrenotazioneNonValidaException("La prenotazione indicata non esiste."));
+
+        // Uno studente non può disdire o confermare la prenotazione di un altro
+        if (!prenotazione.getStudente().getEmail().equals(emailStudente)) {
+            throw new PrenotazioneNonValidaException("La prenotazione indicata non esiste.");
+        }
+        return prenotazione;
+    }
+
+    /** Trasforma una prenotazione nella riga da mostrare in MU_5. */
+    private PrenotazioneRiga creaRiga(Prenotazione prenotazione, LocalDateTime adesso) {
+        LocalDateTime inizio = LocalDateTime.of(prenotazione.getData(), prenotazione.getOraInizio());
+        LocalDateTime scadenza = prenotazione.getScadenzaCheckIn();
+        boolean inAttesa = prenotazione.getStato() == StatoPrenotazione.IN_ATTESA_DI_CHECK_IN;
+
+        // "Sono arrivato" è attivo dall'inizio fino al termine per il check-in
+        boolean checkInAperto = inAttesa && !adesso.isBefore(inizio) && !adesso.isAfter(scadenza);
+        // "Disdici" è attivo finché la prenotazione è in attesa e il termine non è passato
+        boolean disdicibile = inAttesa && !adesso.isAfter(scadenza);
+
+        long minutiRimasti = checkInAperto ? Duration.between(adesso, scadenza).toMinutes() : 0;
+
+        Postazione postazione = prenotazione.getPostazione();
+        Aula aula = postazione.getAula();
+        return new PrenotazioneRiga(prenotazione.getIdPrenotazione(), aula.getNome(), aula.getEdificio(),
+                aula.getPiano(), postazione.getNumero(), prenotazione.getData(), prenotazione.getOraInizio(),
+                prenotazione.getOraFine(), prenotazione.getStato(), disdicibile, checkInAperto, minutiRimasti);
     }
 
     /** Verifiche su data, orari e durata massima, usate da ricerca e piantina. */

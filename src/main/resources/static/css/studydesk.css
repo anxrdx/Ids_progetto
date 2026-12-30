@@ -331,6 +331,139 @@ body { margin: 0; font-family: Arial, sans-serif; display: flex; min-height: 100
 }
 
 /* =========================================
+   PAGINA LE MIE PRENOTAZIONI - MU_5
+   (aggiunte da Manuel Picarella)
+   ========================================= */
+
+/* Etichette colorate degli stati */
+.etichetta {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.etichetta-attesa { background-color: #fff1e6; color: #c2410c; }
+.etichetta-confermata { background-color: #dcfce7; color: #15803d; }
+.etichetta-scaduta { background-color: #fee2e2; color: #b91c1c; }
+.etichetta-annullata { background-color: #f1f5f9; color: #475569; }
+.etichetta-finestra { background-color: #eef2ff; color: #3730a3; }
+.etichetta-durata { background-color: #f1f5f9; color: #475569; font-weight: normal; }
+
+/* Prenotazione in corso, con il bordo arancione a sinistra */
+.scheda-in-corso {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-left: 5px solid #f97316;
+}
+
+.scheda-in-corso h2 {
+    color: #172b4d;
+    font-size: 20px;
+    margin: 12px 0 6px;
+}
+
+.scheda-in-corso h2 small {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.dettagli-in-corso {
+    color: #475569;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.azioni-in-corso {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 160px;
+}
+
+.azioni-in-corso .btn {
+    width: 100%;
+}
+
+.btn-secondario {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.btn-secondario:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-piccolo {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* Tabelle di prossime prenotazioni e storico */
+.testa-tabella {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.testa-tabella h2 {
+    color: #172b4d;
+    font-size: 17px;
+    margin: 0;
+}
+
+.tabella-prenotazioni {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabella-prenotazioni th {
+    background-color: #f8fafc;
+    color: #475569;
+    text-align: left;
+    padding: 10px;
+    font-size: 12px;
+}
+
+.tabella-prenotazioni td {
+    border-top: 1px solid #e2e8f0;
+    padding: 10px;
+    color: #172b4d;
+}
+
+.tabella-prenotazioni small {
+    color: #64748b;
+}
+
+.riquadro-no-show {
+    border: 1px solid #fecaca;
+    background-color: #fff5f5;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    color: #172b4d;
+}
+
+.riquadro-no-show span {
+    color: #b91c1c;
+}
+
+.riquadro-no-show small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* =========================================
    PAGINA GESTIONE AULE - MU_6
    ========================================= */
 
@@ -846,4 +979,4 @@ a.btn {
 
 .form-azione {
     display: inline;
-}
+}
