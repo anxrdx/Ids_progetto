@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Le mie prenotazioni')}"></head>
+
+<body>
+
+<!-- Menu laterale -->
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<!-- MU_5: Le mie prenotazioni -->
+<main class="contenuto pagina-gestione">
+
+    <div class="intestazione-pagina">
+        <div>
+            <p class="breadcrumb" th:text="'GESTIONE POSTAZIONI STUDIO • MATRICOLA ' + ${prenotazioni.matricola()}">
+                GESTIONE POSTAZIONI STUDIO • MATRICOLA 0512105432
+            </p>
+            <h1>Le mie prenotazioni</h1>
+            <p class="sottotitolo">
+                Gestisci le tue sessioni di studio attive, programma i prossimi accessi e consulta lo storico.
+            </p>
+        </div>
+    </div>
+
+    <!-- Esito di prenotazione, disdetta o check-in -->
+    <p th:if="${successo}" th:text="${successo}" class="successo messaggio-esito">Prenotazione disdetta.</p>
+    <p th:if="${errore}" th:text="${errore}" class="errore messaggio-esito">Messaggio di errore</p>
+
+    <!-- Studente bloccato: si mostra la fine del blocco (RF_GP_4) -->
+    <p th:if="${prenotazioni.bloccato()}" class="errore messaggio-esito"
+       th:text="'Il tuo account è bloccato fino al '
+                + ${#temporals.format(prenotazioni.fineBlocco(), 'dd/MM/yyyy')} + ' alle '
+                + ${#temporals.format(prenotazioni.fineBlocco(), 'HH:mm')} + ': fino ad allora non puoi prenotare.'">
+        Il tuo account è bloccato fino al 20/11/2026 alle 23:59.
+    </p>
+
+    <!-- Prenotazione in corso -->
+    <section th:if="${prenotazioni.inCorso() != null}" th:with="p=${prenotazioni.inCorso()}"
+             class="scheda-form scheda-in-corso">
+        <div>
+            <span class="etichetta" th:classappend="${p.classeStato()}" th:text="${p.statoTesto()}">In attesa di check-in</span>
+            <span th:if="${p.checkInAperto()}" class="etichetta etichetta-finestra">Finestra check-in aperta</span>
+
+            <h2>
+                <span th:text="${p.nomeAula()}">Aula Studio Falcone e Borsellino</span>
+                <small th:text="'(Edificio ' + ${p.edificio()} + ', Piano ' + ${p.piano()} + ')'">(Edificio D2, Piano 1)</small>
+            </h2>
+            <p class="dettagli-in-corso">
+                <strong th:text="${p.postazioneTesto()}">Postazione 09</strong>
+                • Oggi, <span th:text="${#temporals.format(p.data(), 'dd/MM/yyyy')}">18/11/2026</span>
+                — <span th:text="${p.oraInizio()} + ' - ' + ${p.oraFine()}">09:00 - 13:00</span>
+            </p>
+
+            <p th:if="${p.checkInAperto()}" class="promemoria"
+               th:text="'Tempo rimasto per il check-in: ' + ${p.minutiRimastiCheckIn()} + ' minuti. '
+                        + 'Effettua il check-in per confermare la tua presenza ed evitare un no-show.'">
+                Tempo rimasto per il check-in: 11 minuti.
+            </p>
+        </div>
+
+        <div class="azioni-in-corso">
+            <!-- "Sono arrivato": attivo solo nella finestra del check-in -->
+            <form th:if="${p.checkInAperto()}" th:action="@{/prenotazioni/{id}/check-in(id=${p.idPrenotazione()})}" method="post">
+                <button type="submit" class="btn btn-primary">Sono arrivato</button>
+            </form>
+            <!-- "Disdici": solo se ancora in attesa di check-in -->
+            <form th:if="${p.disdicibile()}" th:action="@{/prenotazioni/{id}/disdetta(id=${p.idPrenotazione()})}" method="post">
+                <button type="submit" class="btn btn-secondario">Disdici</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Prossime prenotazioni -->
+    <section class="scheda-form">
+        <div class="testa-tabella">
+            <h2>Prossime prenotazioni</h2>
+            <span class="sottotitolo" th:text="${prenotazioni.prossime().size()} + ' prenotazioni in calendario'">2 prenotazioni in calendario</span>
+        </div>
+
+        <p th:if="${prenotazioni.prossime().isEmpty()}" class="sottotitolo">Non hai prenotazioni in programma.</p>
+
+        <table th:unless="${prenotazioni.prossime().isEmpty()}" class="tabella-prenotazioni">
+            <thead>
+            <tr><th>Aula</th><th>Postazione</th><th>Data</th><th>Orario</th><th>Durata</th><th>Stato</th><th>Azioni</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${prenotazioni.prossime()}">
+                <td>
+                    <strong th:text="${p.nomeAula()}">Aula Studio Informatica</strong><br>
+                    <small th:text="'Edificio ' + ${p.edificio()} + ', Piano ' + ${p.piano()}">Edificio F2, Piano 2</small>
+                </td>
+                <td><strong th:text="${p.postazioneTesto()}">Postazione 14</strong></td>
+                <td th:text="${#temporals.format(p.data(), 'EEEE dd/MM/yyyy')}">giovedì 19/11/2026</td>
+                <td th:text="${p.oraInizio()} + ' - ' + ${p.oraFine()}">14:00 - 18:00</td>
+                <td><span class="etichetta etichetta-durata" th:text="${p.durataTesto()}">4 ore</span></td>
+                <!-- RF_GP_3: lo stato di ogni prenotazione -->
+                <td><span class="etichetta" th:classappend="${p.classeStato()}" th:text="${p.statoTesto()}">In attesa di check-in</span></td>
+                <td>
+                    <form th:if="${p.disdicibile()}" th:action="@{/prenotazioni/{id}/disdetta(id=${p.idPrenotazione()})}" method="post">
+                        <button type="submit" class="btn btn-secondario btn-piccolo">Disdici</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Storico e contatore dei no-show -->
+    <section class="scheda-form">
+        <div class="testa-tabella">
+            <div>
+                <h2>Storico prenotazioni</h2>
+                <span class="sottotitolo">Registro delle prenotazioni passate.</span>
+            </div>
+            <div class="riquadro-no-show">
+                <strong>No-show attuali:
+                    <span th:text="${prenotazioni.numeroNoShow()} + ' su ' + ${prenotazioni.sogliaNoShow()}">1 su 3</span>
+                </strong>
+                <small th:text="'Al ' + ${prenotazioni.sogliaNoShow()} + '° no-show l\'account viene bloccato per '
+                                + ${prenotazioni.durataBloccoGiorni()} + ' giorni.'">
+                    Al 3° no-show l'account viene bloccato per 7 giorni.
+                </small>
+            </div>
+        </div>
+
+        <p th:if="${prenotazioni.storico().isEmpty()}" class="sottotitolo">Nessuna prenotazione passata.</p>
+
+        <table th:unless="${prenotazioni.storico().isEmpty()}" class="tabella-prenotazioni">
+            <thead>
+            <tr><th>Aula</th><th>Postazione</th><th>Data</th><th>Orario</th><th>Stato</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${prenotazioni.storico()}">
+                <td th:text="${p.nomeAula()}">Aula Studio Falcone e Borsellino</td>
+                <td><strong th:text="${p.postazioneTesto()}">Postazione 12</strong></td>
+                <td th:text="${#temporals.format(p.data(), 'dd/MM/yyyy')}">15/11/2026</td>
+                <td th:text="${p.oraInizio()} + ' - ' + ${p.oraFine()}">09:00 - 12:00</td>
+                <td><span class="etichetta" th:classappend="${p.classeStato()}" th:text="${p.statoTesto()}">Confermata</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+</body>
+</html>

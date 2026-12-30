@@ -7,6 +7,7 @@ import java.util.Collection;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -125,4 +126,25 @@ public interface PrenotazioneDAO extends JpaRepository<Prenotazione, Integer> {
 
     /** Prenotazioni nello stato indicato con scadenza del check-in già passata (Scheduler, RNF_P_2). */
     List<Prenotazione> findByStatoAndScadenzaCheckInBefore(StatoPrenotazione stato, LocalDateTime istante);
+
+    /**
+     * Aggiornamento condizionale dello stato (SDD, sottosistema Prenotazioni): cambia lo stato
+     * solo se la prenotazione si trova ancora nello stato atteso, es. "In attesa di check-in".
+     *
+     * <p>Così disdetta, check-in e Scheduler non si pestano i piedi: se due di loro arrivano
+     * nello stesso istante sulla stessa prenotazione, il primo la aggiorna e il secondo trova
+     * uno stato diverso e non cambia nulla.</p>
+     *
+     * @return 1 se la prenotazione è stata aggiornata, 0 se non era più nello stato atteso
+     */
+    @Modifying
+    @Query("""
+            update Prenotazione p
+            set p.stato = :nuovoStato
+            where p.idPrenotazione = :idPrenotazione
+              and p.stato = :statoAtteso
+            """)
+    int aggiornaStatoSe(@Param("idPrenotazione") Integer idPrenotazione,
+                        @Param("statoAtteso") StatoPrenotazione statoAtteso,
+                        @Param("nuovoStato") StatoPrenotazione nuovoStato);
 }

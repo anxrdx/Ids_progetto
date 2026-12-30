@@ -1,0 +1,428 @@
+{
+  "id": "d581c66d-3d92-427f-94c1-e0f833db08a1",
+  "version": "2.0",
+  "name": "StudyDesk - test di sistema UC_GP_1",
+  "url": "http://localhost:8080",
+  "tests": [
+    {
+      "id": "0d5167cc-4b90-4850-855e-29413298129b",
+      "name": "TC_GP_1 - postazione non più disponibile",
+      "commands": [
+        {
+          "id": "599a36b4-8b2f-465f-bcc6-287ef519c2a2",
+          "comment": "",
+          "command": "echo",
+          "target": "Pre-condizione: eseguire test-sistema/tc_gp_preparazione.sql",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fa774d23-8cb2-49f0-a5b1-a3ad4b6c2450",
+          "comment": "Login (precede ogni test case, Test Plan)",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a4969be5-85f1-4ff1-a0d4-f4fd9da1aeac",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "m.rossi@studenti.unisa.it"
+        },
+        {
+          "id": "c1b7efd8-8c53-4b3f-8537-f89261742f4d",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "6c88e34b-b64b-4c86-8499-745ba5badf43",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19c4506a-9930-49dd-8879-cf3ecf1a164a",
+          "comment": "Elenco delle aule disponibili (MU_3) per il 18/11/2026 dalle 09:00 alle 12:00",
+          "command": "open",
+          "target": "/prenotazioni/cerca?data=2026-11-18&oraInizio=09:00&oraFine=12:00",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "170d7f38-2510-41fb-b8a3-07c4ab0e676a",
+          "comment": "Passo 2: Vedi postazioni",
+          "command": "click",
+          "target": "xpath=//article[.//h3[normalize-space()='Aula Studio Falcone e Borsellino']]//a[normalize-space()='Vedi postazioni']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2083162-3479-4d1d-aaae-4013505ffaae",
+          "comment": "Passo 3: seleziona la Postazione 09",
+          "command": "click",
+          "target": "xpath=//a[contains(@class,'postazione-libera')][contains(normalize-space(.),'Postazione 09')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ce0e5566-d666-46cf-a246-09869ff0f4bc",
+          "comment": "",
+          "command": "echo",
+          "target": "ADESSO eseguire test-sistema/tc_gp_1_sara_prenota.sql in Workbench, poi premere Resume",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bd98b67a-d933-486b-8f96-6a6b094383e3",
+          "comment": "Pausa: Sara prenota la Postazione 09 mentre Mario guarda la piantina",
+          "command": "debugger",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "39c96264-1a52-40ec-891a-b786ac3b7fb2",
+          "comment": "Passo 3: Conferma prenotazione",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.),'Conferma prenotazione')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fd75f294-8eb6-414e-8833-64af5437c79f",
+          "comment": "Oracolo: segnala che la postazione non è più disponibile",
+          "command": "assertText",
+          "target": "css=p.errore.messaggio-esito",
+          "targets": [],
+          "value": "La postazione non è più disponibile: è stata appena prenotata da un altro studente. Scegline un'altra."
+        },
+        {
+          "id": "1eb9a2d1-a65a-45a8-af5a-f95c14c292ac",
+          "comment": "Oracolo: piantina aggiornata con la Postazione 09 occupata",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[contains(@class,'postazione-occupata')][contains(normalize-space(.),'Postazione 09')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5f9e4e4e-9c8c-4a11-93e0-716553c8f9f3",
+          "comment": "",
+          "command": "open",
+          "target": "/prenotazioni/mie",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "450f08ec-1baa-4a74-a6f8-6ff312f73c74",
+          "comment": "Oracolo: nessuna prenotazione creata per Mario",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//table//tr[contains(.,'Postazione 09')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ffc5b878-d688-48a1-bd93-ea6c19e2577f",
+          "comment": "Esci",
+          "command": "click",
+          "target": "css=form[action='/logout'] button",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "979059d8-3ce3-487a-a68a-649039867e68",
+      "name": "TC_GP_2 - prenotazione sovrapposta",
+      "commands": [
+        {
+          "id": "b7d0119e-bd38-49b5-8894-3058e238129d",
+          "comment": "",
+          "command": "echo",
+          "target": "Pre-condizione: eseguire test-sistema/tc_gp_preparazione.sql",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d8d92358-7364-4aa2-9d6b-43609458718f",
+          "comment": "Login (precede ogni test case, Test Plan)",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ae41d33c-734c-407b-8998-c99db6e8ac0d",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "m.rossi@studenti.unisa.it"
+        },
+        {
+          "id": "5d04a971-d273-42b2-aa43-3b982a7a27d7",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "5e78707e-b5fd-4f2d-a2d3-2f5f90ba9cba",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9afd05f3-6d36-4c71-a6a7-8aaabb916c46",
+          "comment": "Pre-condizione: Mario prenota la Postazione 14 dell'Aula Studio Informatica il 19/11 dalle 14:00 alle 18:00",
+          "command": "open",
+          "target": "/prenotazioni/cerca?data=2026-11-19&oraInizio=14:00&oraFine=18:00",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c7709c07-1d87-4e7e-97ea-297719d53fed",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//article[.//h3[normalize-space()='Aula Studio Informatica']]//a[normalize-space()='Vedi postazioni']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3d3ebdce-57eb-4758-a495-937712391604",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//a[contains(@class,'postazione-libera')][contains(normalize-space(.),'Postazione 14')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0f1e7235-bbda-4786-b375-449f53145e5a",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.),'Conferma prenotazione')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6ba46881-518d-416f-bf2b-c3c1892255e8",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=p.successo",
+          "targets": [],
+          "value": "La prenotazione è stata effettuata."
+        },
+        {
+          "id": "82f5f5be-27c2-4f73-b86d-10e613fe02ab",
+          "comment": "Elenco delle aule disponibili (MU_3) per il 19/11/2026 dalle 15:00 alle 17:00",
+          "command": "open",
+          "target": "/prenotazioni/cerca?data=2026-11-19&oraInizio=15:00&oraFine=17:00",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cdac442c-18e1-4a3f-bf0c-267ac4b521fb",
+          "comment": "Passo 2: Vedi postazioni",
+          "command": "click",
+          "target": "xpath=//article[.//h3[normalize-space()='Aula Studio Falcone e Borsellino']]//a[normalize-space()='Vedi postazioni']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "14b94d50-16bc-4dea-b1ab-ce374f056825",
+          "comment": "Passo 3: seleziona la Postazione 04",
+          "command": "click",
+          "target": "xpath=//a[contains(@class,'postazione-libera')][contains(normalize-space(.),'Postazione 04')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9694bed9-4676-421d-ad7d-73bd4c9b572a",
+          "comment": "Passo 3: Conferma prenotazione",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.),'Conferma prenotazione')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7e923656-b4e2-4854-854e-f30132ee3b82",
+          "comment": "Oracolo: segnala la sovrapposizione e mostra la prenotazione esistente",
+          "command": "assertText",
+          "target": "css=p.errore.messaggio-esito",
+          "targets": [],
+          "value": "Hai già una prenotazione nella stessa fascia oraria: Aula Studio Informatica, Postazione 14, 19/11/2026, 14:00–18:00."
+        },
+        {
+          "id": "f12d209c-11ed-4663-b2be-4b46ab6822da",
+          "comment": "",
+          "command": "open",
+          "target": "/prenotazioni/mie",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3fd0fe84-f1ad-4c7e-8070-93950aa436dd",
+          "comment": "Oracolo: la nuova prenotazione non viene creata",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//table//tr[contains(.,'Postazione 04')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "687b77d0-b562-4817-be3c-f9b2277ff6ee",
+          "comment": "Esci",
+          "command": "click",
+          "target": "css=form[action='/logout'] button",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "8f2b6e5b-0e7f-416b-9c40-6b4074cd2ae8",
+      "name": "TC_GP_3 - prenotazione effettuata",
+      "commands": [
+        {
+          "id": "0685ebd5-d158-48ee-aae4-1ec350814e8a",
+          "comment": "",
+          "command": "echo",
+          "target": "Pre-condizione: eseguire test-sistema/tc_gp_preparazione.sql e avviare l'app con i profili dev,sistema",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cb697027-1937-403c-a07d-4ccb35de9841",
+          "comment": "Login (precede ogni test case, Test Plan)",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a149bef7-0f54-4ca8-9eef-74ff032aa081",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "m.rossi@studenti.unisa.it"
+        },
+        {
+          "id": "5118810e-03a1-4350-ba3b-87b49cc4e4ec",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "afe5093c-ece6-4376-b13f-130e53cc3848",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c3256da2-7192-466f-ae25-d23019c860df",
+          "comment": "Elenco delle aule disponibili (MU_3) per il 18/11/2026 dalle 09:00 alle 12:00",
+          "command": "open",
+          "target": "/prenotazioni/cerca?data=2026-11-18&oraInizio=09:00&oraFine=12:00",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69bec4f3-b160-47e4-9b12-45be1fea228a",
+          "comment": "Passo 2: Vedi postazioni",
+          "command": "click",
+          "target": "xpath=//article[.//h3[normalize-space()='Aula Studio Falcone e Borsellino']]//a[normalize-space()='Vedi postazioni']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "39f322af-ed87-4ed2-869b-5b0de3e4374f",
+          "comment": "Passo 3: seleziona la Postazione 09",
+          "command": "click",
+          "target": "xpath=//a[contains(@class,'postazione-libera')][contains(normalize-space(.),'Postazione 09')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b59edea6-0f4b-4c9c-8781-b40d2434cf9d",
+          "comment": "Passo 3: Conferma prenotazione",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.),'Conferma prenotazione')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5641b0cc-ebeb-4be1-b28e-5b690c74e1ff",
+          "comment": "Oracolo: prenotazione effettuata",
+          "command": "assertText",
+          "target": "css=p.successo",
+          "targets": [],
+          "value": "La prenotazione è stata effettuata."
+        },
+        {
+          "id": "82308e7a-0b04-45e1-9a5d-5b2d499bb314",
+          "comment": "Oracolo: in Le mie prenotazioni compare la prenotazione In attesa di check-in",
+          "command": "assertElementPresent",
+          "target": "xpath=//table//tr[contains(.,'Aula Studio Falcone e Borsellino')][contains(.,'Postazione 09')][contains(.,'18/11/2026')][contains(.,'09:00 - 12:00')][contains(.,'In attesa di check-in')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a01cc6db-084c-4c9e-87de-8e88de7ef494",
+          "comment": "",
+          "command": "open",
+          "target": "/prenotazioni/aule/1?data=2026-11-18&oraInizio=09:00&oraFine=12:00",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ac97fae0-aa32-484a-a0ed-3e98f82a7723",
+          "comment": "Oracolo: nella piantina la Postazione 09 è occupata",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[contains(@class,'postazione-occupata')][contains(normalize-space(.),'Postazione 09')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ac963e57-e993-4806-bc71-fc602fa04107",
+          "comment": "Esci",
+          "command": "click",
+          "target": "css=form[action='/logout'] button",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "558c62cc-37bb-4b57-88d1-060ed35ec43e",
+      "name": "UC_GP_1 Prenotazione di una postazione",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "0d5167cc-4b90-4850-855e-29413298129b",
+        "979059d8-3ce3-487a-a68a-649039867e68",
+        "8f2b6e5b-0e7f-416b-9c40-6b4074cd2ae8"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:8080/"
+  ],
+  "plugins": []
+}
