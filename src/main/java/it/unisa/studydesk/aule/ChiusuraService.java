@@ -3,6 +3,7 @@ package it.unisa.studydesk.aule;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -18,6 +19,9 @@ import it.unisa.studydesk.model.StatoPrenotazione;
 
 @Service
 public class ChiusuraService {
+
+    private static final DateTimeFormatter FORMATO_DATA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private final AulaDAO aulaDAO;
     private final ChiusuraDAO chiusuraDAO;
@@ -37,13 +41,18 @@ public class ChiusuraService {
     /**
      * Conta le prenotazioni attive che verrebbero annullate
      * chiudendo l'aula nella data indicata.
+     * Non effettua controlli sulla validità della data.
      */
     @Transactional(readOnly = true)
     public int contaPrenotazioniAttive(Integer idAula, LocalDate data) {
-        validaAulaEData(idAula, data);
+
+        if (idAula == null || data == null) {
+            return 0;
+        }
 
         if (!aulaDAO.existsById(idAula)) {
-            throw new IllegalArgumentException("L'aula selezionata non esiste.");
+            throw new IllegalArgumentException(
+                    "L'aula selezionata non esiste.");
         }
 
         return prenotazioneDAO
@@ -57,24 +66,23 @@ public class ChiusuraService {
      *
      * @return numero di prenotazioni annullate
      */
-
     @Transactional
     public int chiudiAula(Integer idAula, LocalDate data, String motivo) {
 
-        // 1. Verifica che tutti i campi obbligatori siano presenti
+        // 1. Verifica dei campi obbligatori
         if (idAula == null) {
             throw new IllegalArgumentException(
-                    "Devi selezionare un'aula.");
+                    "Il campo “Aula” non è compilato.");
         }
 
         if (data == null) {
             throw new IllegalArgumentException(
-                    "Devi indicare una data.");
+                    "Il campo “Data” non è compilato.");
         }
 
         if (motivo == null || motivo.isBlank()) {
             throw new IllegalArgumentException(
-                    "Il motivo della chiusura è obbligatorio.");
+                    "Il campo “Motivo” non è compilato.");
         }
 
         if (motivo.length() > 255) {
@@ -85,7 +93,7 @@ public class ChiusuraService {
         // 2. Verifica che la data non sia passata
         if (data.isBefore(LocalDate.now(clock))) {
             throw new IllegalArgumentException(
-                    "Non è possibile chiudere un'aula per una data passata.");
+                    "Non è possibile chiudere un'aula in una data già passata.");
         }
 
         // 3. Verifica che l'aula esista
@@ -96,7 +104,11 @@ public class ChiusuraService {
         // 4. Verifica che non esista già una chiusura
         if (chiusuraDAO.existsByAulaIdAulaAndData(idAula, data)) {
             throw new IllegalArgumentException(
-                    "L'aula risulta già chiusa nella data selezionata.");
+                    "Esiste già una chiusura per l'aula "
+                            + aula.getNome()
+                            + " in data "
+                            + data.format(FORMATO_DATA)
+                            + ".");
         }
 
         // 5. Recupera le prenotazioni ancora attive
@@ -119,7 +131,6 @@ public class ChiusuraService {
         return prenotazioni.size();
     }
 
-
     /**
      * Restituisce le chiusure programmate dalla data corrente in poi.
      */
@@ -127,25 +138,5 @@ public class ChiusuraService {
     public List<Chiusura> getChiusureProgrammate() {
         return chiusuraDAO.findByDataGreaterThanEqualOrderByDataAsc(
                 LocalDate.now(clock));
-    }
-
-    /**
-     * Controlla che l'aula sia indicata e che la data non sia passata.
-     */
-    private void validaAulaEData(Integer idAula, LocalDate data) {
-        if (idAula == null) {
-            throw new IllegalArgumentException(
-                    "Devi selezionare un'aula.");
-        }
-
-        if (data == null) {
-            throw new IllegalArgumentException(
-                    "Devi indicare una data.");
-        }
-
-        if (data.isBefore(LocalDate.now(clock))) {
-            throw new IllegalArgumentException(
-                    "Non è possibile chiudere un'aula per una data passata.");
-        }
     }
 }

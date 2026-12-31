@@ -40,20 +40,36 @@ public class ChiusuraAulaControl {
             Model model) {
 
         preparaPagina(model);
+
         model.addAttribute("idAulaSelezionata", idAula);
         model.addAttribute("dataSelezionata", data);
         model.addAttribute("motivoSelezionato", motivo);
 
-        try {
-            validaMotivo(motivo);
-            int numeroPrenotazioni =
-                    chiusuraService.contaPrenotazioniAttive(idAula, data);
+        // In anteprima si mostra soltanto il conteggio delle prenotazioni.
+        // Le verifiche sui campi vengono effettuate dopo la conferma.
+        if (idAula != null && data != null) {
+            try {
+                int numeroPrenotazioni =
+                        chiusuraService.contaPrenotazioniAttive(idAula, data);
 
-            model.addAttribute("numeroPrenotazioni", numeroPrenotazioni);
-            model.addAttribute("mostraConferma", true);
+                if (numeroPrenotazioni == 0) {
+                    model.addAttribute(
+                            "avviso",
+                            "Non ci sono prenotazioni attive per l'aula "
+                                    + "nella data selezionata.");
+                } else {
+                    model.addAttribute(
+                            "avviso",
+                            "Ci sono " + numeroPrenotazioni
+                                    + " prenotazioni attive che verranno annullate");
+                }
 
-        } catch (IllegalArgumentException e) {
-            model.addAttribute("errore", e.getMessage());
+                model.addAttribute("numeroPrenotazioni", numeroPrenotazioni);
+                model.addAttribute("mostraConferma", true);
+
+            } catch (IllegalArgumentException e) {
+                model.addAttribute("errore", e.getMessage());
+            }
         }
 
         return "aule/chiudi";
@@ -61,18 +77,17 @@ public class ChiusuraAulaControl {
 
     @PostMapping("/aule/chiusure/conferma")
     public String conferma(
-            @RequestParam Integer idAula,
-            @RequestParam LocalDate data,
-            @RequestParam String motivo,
+            @RequestParam(required = false) Integer idAula,
+            @RequestParam(required = false) LocalDate data,
+            @RequestParam(required = false) String motivo,
             RedirectAttributes redirectAttributes) {
 
         try {
-            int annullate = chiusuraService.chiudiAula(idAula, data, motivo);
+            chiusuraService.chiudiAula(idAula, data, motivo);
 
             redirectAttributes.addFlashAttribute(
                     "successo",
-                    "Chiusura registrata correttamente. Prenotazioni annullate: "
-                            + annullate + ".");
+                    "La chiusura è stata registrata.");
 
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("errore", e.getMessage());
@@ -90,18 +105,6 @@ public class ChiusuraAulaControl {
 
         if (!model.containsAttribute("mostraConferma")) {
             model.addAttribute("mostraConferma", false);
-        }
-    }
-
-    private void validaMotivo(String motivo) {
-        if (motivo == null || motivo.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Il motivo della chiusura è obbligatorio.");
-        }
-
-        if (motivo.length() > 255) {
-            throw new IllegalArgumentException(
-                    "Il motivo non può superare 255 caratteri.");
         }
     }
 }

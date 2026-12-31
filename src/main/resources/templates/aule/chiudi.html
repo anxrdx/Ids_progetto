@@ -34,7 +34,7 @@
 
             <div class="campo-form">
                 <label for="idAula">Aula *</label>
-                <select id="idAula" name="idAula" required>
+                <select id="idAula" name="idAula" >
                     <option value="">Seleziona un'aula</option>
                     <option th:each="aula : ${aule}"
                             th:value="${aula.idAula}"
@@ -48,7 +48,7 @@
 
             <div class="campo-form">
                 <label for="data">Data *</label>
-                <input type="date" id="data" name="data" required
+                <input type="date" id="data" name="data"
                        th:value="${dataSelezionata}">
             </div>
 
@@ -57,7 +57,7 @@
                 <input type="text" id="motivo" name="motivo"
                        maxlength="255"
                        placeholder="Es. Lavori di manutenzione"
-                       required th:value="${motivoSelezionato}">
+                        th:value="${motivoSelezionato}">
             </div>
 
             <div class="azioni-form">
@@ -70,10 +70,13 @@
         </form>
 
         <div th:if="${mostraConferma}" class="avviso-chiusura">
-            <p>
-                Sono presenti
-                <strong th:text="${numeroPrenotazioni}">0</strong>
+            <p th:if="${numeroPrenotazioni > 0}">
+                Ci sono <strong th:text="${numeroPrenotazioni}">0</strong>
                 prenotazioni attive che verranno annullate.
+            </p>
+
+            <p th:if="${numeroPrenotazioni == 0}">
+                Non ci sono prenotazioni attive per l'aula nella data selezionata.
             </p>
 
             <p>Vuoi confermare la chiusura dell'aula?</p>
