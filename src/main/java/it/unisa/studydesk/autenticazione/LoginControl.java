@@ -27,8 +27,9 @@ public class LoginControl {
         if (haRuolo(autenticazione, "ROLE_AMMINISTRATORE")) {
             return "redirect:/utenti";
         }
-        // Studente: diventerà "redirect:/prenotazioni/cerca" quando sarà pronta MU_3 (Manuel)
-        return "home";
+
+        // Studente: prima pagina del suo ruolo, la ricerca delle aule (MU_3)
+        return "redirect:/prenotazioni/cerca";
     }
 
     private boolean haRuolo(Authentication autenticazione, String ruolo) {
