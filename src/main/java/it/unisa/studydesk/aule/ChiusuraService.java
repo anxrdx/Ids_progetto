@@ -104,7 +104,7 @@ public class ChiusuraService {
         // 4. Verifica che non esista già una chiusura
         if (chiusuraDAO.existsByAulaIdAulaAndData(idAula, data)) {
             throw new IllegalArgumentException(
-                    "Esiste già una chiusura per l'aula "
+                    "Esiste già una chiusura per l'"
                             + aula.getNome()
                             + " in data "
                             + data.format(FORMATO_DATA)
