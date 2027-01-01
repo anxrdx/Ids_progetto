@@ -147,4 +147,14 @@ public interface PrenotazioneDAO extends JpaRepository<Prenotazione, Integer> {
     int aggiornaStatoSe(@Param("idPrenotazione") Integer idPrenotazione,
                         @Param("statoAtteso") StatoPrenotazione statoAtteso,
                         @Param("nuovoStato") StatoPrenotazione nuovoStato);
+
+
+    /** Vero se almeno una postazione dell'aula ha prenotazioni, di qualsiasi stato (eliminazione di un'aula, SDD). */
+    boolean existsByPostazioneAulaIdAula(Integer idAula);
+
+    /**
+     * Vero se una postazione dell'aula con numero maggiore di quello indicato ha prenotazioni
+     * (riduzione del numero di postazioni, SDD).
+     */
+    boolean existsByPostazioneAulaIdAulaAndPostazioneNumeroGreaterThan(Integer idAula, int numero);
 }

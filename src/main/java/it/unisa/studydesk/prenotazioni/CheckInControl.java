@@ -1,5 +1,6 @@
 package it.unisa.studydesk.prenotazioni;
 
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,7 +32,10 @@ public class CheckInControl {
                     "Check-in effettuato: la prenotazione è confermata.");
         } catch (PrenotazioneNonValidaException e) {
             redirectAttributes.addFlashAttribute("errore", e.getMessage());
-        }
+        } catch (DataAccessException e) {
+        // Salvataggio non riuscito (RNF_A_5): la transazione è annullata e la prenotazione resta com'era
+        redirectAttributes.addFlashAttribute("errore", "Non è stato possibile registrare il check-in. Riprova più tardi.");
+    }
         return "redirect:/prenotazioni/mie";
     }
 }

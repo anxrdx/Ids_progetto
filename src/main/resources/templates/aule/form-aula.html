@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/layout :: head(${modifica ? 'Modifica aula' : 'Aggiungi aula'})}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<!-- Aggiunta e modifica di un'aula (MU_6, pulsanti "Aggiungi aula" e "Modifica"; RF_GA_1) -->
+<main class="contenuto pagina-gestione">
+
+    <div class="intestazione-pagina">
+        <div>
+            <p class="breadcrumb"
+               th:text="${modifica} ? 'GESTIONE SPAZI / GESTIONE AULE / MODIFICA AULA' : 'GESTIONE SPAZI / GESTIONE AULE / NUOVA AULA'">
+                GESTIONE SPAZI / GESTIONE AULE / NUOVA AULA</p>
+            <h1 th:text="${modifica} ? 'Modifica aula' : 'Aggiungi aula'">Aggiungi aula</h1>
+            <p class="sottotitolo" th:if="${!modifica}">
+                Le postazioni vengono create automaticamente, numerate da 1 al numero indicato.
+            </p>
+            <p class="sottotitolo" th:if="${modifica}">
+                Se riduci le postazioni vengono eliminate quelle con il numero più alto, solo se non hanno prenotazioni.
+            </p>
+        </div>
+    </div>
+
+    <section class="scheda-form">
+
+        <!-- Errore che non riguarda un solo campo (aula inesistente, errore del database) -->
+        <p th:if="${errore != null and campoErrato == null}" th:text="${errore}" class="messaggio-errore">Errore</p>
+
+        <!-- Stesso form per aggiunta (POST /aule/nuova) e modifica (POST /aule/{id}/modifica) -->
+        <form th:action="${modifica} ? @{/aule/{id}/modifica(id=${idAula})} : @{/aule/nuova}" method="post">
+
+            <div class="campo-form" th:classappend="${campoErrato == 'nome'} ? 'campo-errato'">
+                <label for="nome">Nome *</label>
+                <input type="text" id="nome" name="nome" placeholder="Aula Studio Fisica" th:value="${nome}">
+                <p th:if="${campoErrato == 'nome'}" th:text="${errore}" class="errore-campo"></p>
+            </div>
+
+            <div class="riga-campi">
+                <div class="campo-form" th:classappend="${campoErrato == 'edificio'} ? 'campo-errato'">
+                    <label for="edificio">Edificio *</label>
+                    <input type="text" id="edificio" name="edificio" placeholder="F3" th:value="${edificio}">
+                    <p th:if="${campoErrato == 'edificio'}" th:text="${errore}" class="errore-campo"></p>
+                </div>
+
+                <div class="campo-form" th:classappend="${campoErrato == 'piano'} ? 'campo-errato'">
+                    <label for="piano">Piano *</label>
+                    <input type="text" id="piano" name="piano" placeholder="Terra" th:value="${piano}">
+                    <p th:if="${campoErrato == 'piano'}" th:text="${errore}" class="errore-campo"></p>
+                </div>
+            </div>
+
+            <div class="riga-campi">
+                <div class="campo-form" th:classappend="${campoErrato == 'orarioApertura'} ? 'campo-errato'">
+                    <label for="orarioApertura">Orario di apertura *</label>
+                    <input type="time" id="orarioApertura" name="orarioApertura" th:value="${orarioApertura}">
+                    <p th:if="${campoErrato == 'orarioApertura'}" th:text="${errore}" class="errore-campo"></p>
+                </div>
+
+                <div class="campo-form" th:classappend="${campoErrato == 'orarioChiusura'} ? 'campo-errato'">
+                    <label for="orarioChiusura">Orario di chiusura *</label>
+                    <input type="time" id="orarioChiusura" name="orarioChiusura" th:value="${orarioChiusura}">
+                    <p th:if="${campoErrato == 'orarioChiusura'}" th:text="${errore}" class="errore-campo"></p>
+                </div>
+            </div>
+
+            <div class="campo-form" th:classappend="${campoErrato == 'numeroPostazioni'} ? 'campo-errato'">
+                <label for="numeroPostazioni">Numero di postazioni * <span class="limiti">da 1 a 200</span></label>
+                <input type="text" inputmode="numeric" id="numeroPostazioni" name="numeroPostazioni"
+                       th:value="${numeroPostazioni}">
+                <p th:if="${campoErrato == 'numeroPostazioni'}" th:text="${errore}" class="errore-campo"></p>
+            </div>
+
+            <div class="azioni-form">
+                <!-- Annulla: torna all'elenco senza salvare -->
+                <a th:href="@{/aule}" class="btn btn-annulla">Annulla</a>
+                <button type="submit" class="btn btn-primary"
+                        th:text="${modifica} ? 'Salva modifiche' : 'Aggiungi aula'">Aggiungi aula</button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

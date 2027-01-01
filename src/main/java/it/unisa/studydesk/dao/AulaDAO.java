@@ -14,4 +14,8 @@ public interface AulaDAO extends JpaRepository<Aula, Integer> {
 
     /** Il nome di un'aula deve essere unico. */
     boolean existsByNome(String nome);
+
+
+    /** Vero se un'aula diversa da quella indicata ha già questo nome (modifica di un'aula, RF_GA_1). */
+    boolean existsByNomeAndIdAulaNot(String nome, Integer idAula);
 }

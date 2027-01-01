@@ -1,0 +1,833 @@
+{
+  "id": "9af639bb-d8d0-4179-a465-1a7cf0ce540c",
+  "version": "2.0",
+  "name": "StudyDesk – Test di sistema UC_GA_1",
+  "url": "http://localhost:8080",
+  "tests": [
+    {
+      "id": "9e05afd3-8d6e-4a59-94dc-c7a96d5b8431",
+      "name": "TC_GA_1 – Motivo non compilato",
+      "commands": [
+        {
+          "id": "64edc961-9f76-4e1d-aaeb-876ebafd866d",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "28ec1c68-f155-465f-810a-7ddf105e171e",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "g.esposito@unisa.it"
+        },
+        {
+          "id": "8aa6d7bd-98be-4e16-b488-6a8047fd839c",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "eba9ebbe-1455-4899-8959-77923c6637e5",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "140d3477-4b0e-42eb-9d01-53965d5482b3",
+          "comment": "Aula Studio Informatica, 27/11/2026, motivo vuoto",
+          "command": "open",
+          "target": "/aule/chiusure",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0db17118-0719-4e58-a071-0c4599449498",
+          "comment": "",
+          "command": "select",
+          "target": "id=idAula",
+          "targets": [],
+          "value": "value=3"
+        },
+        {
+          "id": "611d32f9-735b-4869-9a94-8db9d7d277c7",
+          "comment": "Data 2026-11-27",
+          "command": "executeScript",
+          "target": "document.getElementById('data').value = '2026-11-27';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "80bf0009-01fd-4209-8ee1-8bbc94cf56c1",
+          "comment": "",
+          "command": "type",
+          "target": "id=motivo",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "efd392a5-63c5-4f9b-999b-afe69e2a1fdc",
+          "comment": "Passo 2: avviso",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Verifica prenotazioni')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2ea2a680-984a-47e6-969f-6df6aa01fa39",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.avviso-chiusura > p",
+          "targets": [],
+          "value": "Non ci sono prenotazioni attive per l'aula nella data selezionata."
+        },
+        {
+          "id": "3a257023-6c68-48c1-b8fa-3d02b396f961",
+          "comment": "Passo 3",
+          "command": "click",
+          "target": "xpath=//div[contains(@class,'avviso-chiusura')]//button[contains(normalize-space(.), 'Conferma chiusura')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "52546481-844e-4ff6-98b7-5298f812d875",
+          "comment": "Oracolo",
+          "command": "assertText",
+          "target": "css=div.messaggio.errore",
+          "targets": [],
+          "value": "Il campo “Motivo” non è compilato."
+        },
+        {
+          "id": "0947d368-76ff-485e-91aa-fc42f7c73da2",
+          "comment": "Il form conserva i dati inseriti (RAD 4.a2)",
+          "command": "assertValue",
+          "target": "id=data",
+          "targets": [],
+          "value": "2026-11-27"
+        },
+        {
+          "id": "2f85750f-c117-4011-a574-788cb9a5b450",
+          "comment": "La chiusura non è salvata",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//section[contains(@class,'chiusure-programmate')]//tr[td[1]='Aula Studio Informatica' and td[2]='27/11/2026']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "32a07778-29d0-4455-a56f-c88eb49f0f7a",
+      "name": "TC_GA_2 – Data già passata",
+      "commands": [
+        {
+          "id": "3d2b83d4-8f6c-4df1-bee3-ca9dd92c057f",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "74a76de9-9545-4114-ad6d-6db6383ec9a7",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "g.esposito@unisa.it"
+        },
+        {
+          "id": "0058e2a8-fa30-4562-982a-dd7d3a0c434a",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "0ba07ffa-3e72-4d79-927d-6cbdabd6d857",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0eac20e2-49e3-4867-8ab0-cfae1d0bbe20",
+          "comment": "Aula Studio Informatica, 12/11/2026",
+          "command": "open",
+          "target": "/aule/chiusure",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0d0adcb7-fead-40bc-9c63-4c58e29875db",
+          "comment": "",
+          "command": "select",
+          "target": "id=idAula",
+          "targets": [],
+          "value": "value=3"
+        },
+        {
+          "id": "67a571fe-1d92-4764-84a7-ac0cb9cf5883",
+          "comment": "Data 2026-11-12",
+          "command": "executeScript",
+          "target": "document.getElementById('data').value = '2026-11-12';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8196c442-a276-4995-ab31-bbe5b68375e5",
+          "comment": "",
+          "command": "type",
+          "target": "id=motivo",
+          "targets": [],
+          "value": "Sostituzione arredi"
+        },
+        {
+          "id": "576e40e3-3523-49ca-b4e2-b70f951b3fbb",
+          "comment": "Passo 2: avviso",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Verifica prenotazioni')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "83962eca-a4de-40ee-9f10-464512de301f",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.avviso-chiusura > p",
+          "targets": [],
+          "value": "Non ci sono prenotazioni attive per l'aula nella data selezionata."
+        },
+        {
+          "id": "cc41102d-4fa7-43d5-ae11-26136e7a5df7",
+          "comment": "Passo 3",
+          "command": "click",
+          "target": "xpath=//div[contains(@class,'avviso-chiusura')]//button[contains(normalize-space(.), 'Conferma chiusura')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3410f100-eb66-4857-a1e3-0af3df26f5cc",
+          "comment": "Oracolo",
+          "command": "assertText",
+          "target": "css=div.messaggio.errore",
+          "targets": [],
+          "value": "Non è possibile chiudere un'aula in una data già passata."
+        },
+        {
+          "id": "783a9d88-d051-4d17-b941-6df53ee80122",
+          "comment": "La chiusura non è salvata",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//section[contains(@class,'chiusure-programmate')]//tr[td[1]='Aula Studio Informatica' and td[2]='12/11/2026']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "4f0cf9ac-75fc-4ef3-a97c-7f270340973b",
+      "name": "TC_GA_3 – Chiusura già esistente",
+      "commands": [
+        {
+          "id": "10606be5-e721-4da6-8f75-6b24c4d336f8",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "22ed2c82-106c-4d9b-af48-49ffafc0f2c9",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "g.esposito@unisa.it"
+        },
+        {
+          "id": "0dfdb24f-690d-46af-afee-472d877e19af",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "e52f9491-916a-49a1-b5f6-5684629c3836",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c69c53ce-7539-4af8-8637-88793ba134c5",
+          "comment": "Aula Studio Umanistica, 18/11/2026",
+          "command": "open",
+          "target": "/aule/chiusure",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "966befb6-c561-4e0b-96d8-df6ec8d82460",
+          "comment": "",
+          "command": "select",
+          "target": "id=idAula",
+          "targets": [],
+          "value": "value=4"
+        },
+        {
+          "id": "4438cc19-eec9-4f87-8bf6-0c4fca62b573",
+          "comment": "Data 2026-11-18",
+          "command": "executeScript",
+          "target": "document.getElementById('data').value = '2026-11-18';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7c630c40-374c-4fa3-9366-709c1242c5b4",
+          "comment": "",
+          "command": "type",
+          "target": "id=motivo",
+          "targets": [],
+          "value": "Lavori di sanificazione"
+        },
+        {
+          "id": "bade5174-e78c-4e57-a118-26310577a9a0",
+          "comment": "Passo 2: avviso",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Verifica prenotazioni')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "57f221d9-781a-441b-993e-ee2aab4cd7b0",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.avviso-chiusura > p",
+          "targets": [],
+          "value": "Non ci sono prenotazioni attive per l'aula nella data selezionata."
+        },
+        {
+          "id": "ba7a7939-2c6f-428b-8fd7-cd036820e516",
+          "comment": "Passo 3",
+          "command": "click",
+          "target": "xpath=//div[contains(@class,'avviso-chiusura')]//button[contains(normalize-space(.), 'Conferma chiusura')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09d3cae4-cc76-4079-a83f-34f09eebff60",
+          "comment": "Oracolo",
+          "command": "assertText",
+          "target": "css=div.messaggio.errore",
+          "targets": [],
+          "value": "Esiste già una chiusura per l'Aula Studio Umanistica in data 18/11/2026."
+        },
+        {
+          "id": "e645babf-4e2b-4251-9765-08f83d266909",
+          "comment": "La chiusura esistente resta",
+          "command": "assertElementPresent",
+          "target": "xpath=//section[contains(@class,'chiusure-programmate')]//tr[td[1]='Aula Studio Umanistica' and td[2]='18/11/2026']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "565e60df-4d59-4203-b008-9265030e5797",
+          "comment": "Nessuna seconda chiusura: la tabella resta invariata",
+          "command": "assertElementNotPresent",
+          "target": "xpath=(//section[contains(@class,'chiusure-programmate')]//tr[td[1]='Aula Studio Umanistica' and td[2]='18/11/2026'])[2]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "fea1cb01-727f-41f0-84c4-7f93c8145299",
+      "name": "TC_GA_4 – Chiusura senza prenotazioni attive",
+      "commands": [
+        {
+          "id": "aed484cd-1c9f-4f97-b630-5029e10b870d",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d9b1740d-8d2a-4747-8fc0-2fb71e1954af",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "g.esposito@unisa.it"
+        },
+        {
+          "id": "ecf7a90e-157f-4aca-9d41-e829aa1ff29b",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "5366e434-04d6-4802-8c5b-ec745639631f",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "764b5e09-70a2-410c-8629-de20c9123861",
+          "comment": "Aula Studio Informatica, 27/11/2026",
+          "command": "open",
+          "target": "/aule/chiusure",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "407020b5-4950-491d-833f-eed7ce11c129",
+          "comment": "",
+          "command": "select",
+          "target": "id=idAula",
+          "targets": [],
+          "value": "value=3"
+        },
+        {
+          "id": "f43359da-451f-4222-95bd-d5c87e54f492",
+          "comment": "Data 2026-11-27",
+          "command": "executeScript",
+          "target": "document.getElementById('data').value = '2026-11-27';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "45f44e54-7d9d-40cb-83f5-062dfe27e175",
+          "comment": "",
+          "command": "type",
+          "target": "id=motivo",
+          "targets": [],
+          "value": "Sostituzione arredi"
+        },
+        {
+          "id": "0b712f9d-2e81-4757-86df-f9ea965a6d1c",
+          "comment": "Passo 2: avviso",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Verifica prenotazioni')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "792f8c75-b2d4-435a-97fb-11437c774118",
+          "comment": "Oracolo, passo 2",
+          "command": "assertText",
+          "target": "css=.avviso-chiusura > p",
+          "targets": [],
+          "value": "Non ci sono prenotazioni attive per l'aula nella data selezionata."
+        },
+        {
+          "id": "2720b6ca-9b2a-4c99-bec8-0a31412a1d39",
+          "comment": "Passo 3",
+          "command": "click",
+          "target": "xpath=//div[contains(@class,'avviso-chiusura')]//button[contains(normalize-space(.), 'Conferma chiusura')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1553f222-5607-4ca6-a321-d79b57b951b7",
+          "comment": "Oracolo",
+          "command": "assertText",
+          "target": "css=div.messaggio.successo",
+          "targets": [],
+          "value": "La chiusura è stata registrata."
+        },
+        {
+          "id": "33960744-4c51-4843-a8eb-761055edc943",
+          "comment": "La chiusura compare in tabella",
+          "command": "assertText",
+          "target": "xpath=//section[contains(@class,'chiusure-programmate')]//tr[td[1]='Aula Studio Informatica' and td[2]='27/11/2026']/td[3]",
+          "targets": [],
+          "value": "Sostituzione arredi"
+        }
+      ]
+    },
+    {
+      "id": "ed362faa-453d-4bc0-8925-7453daec649f",
+      "name": "TC_GA_5 – Chiusura con prenotazioni attive",
+      "commands": [
+        {
+          "id": "da1a734d-b140-47cb-8aca-fcc6ed2fc884",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4d121194-a4b8-487d-bcbe-29737aa3ae9b",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "g.esposito@unisa.it"
+        },
+        {
+          "id": "0e861fbd-acf1-4df2-b668-59e64e68cd17",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "4286256d-ad12-4440-ae2b-58e8692fed91",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f82fed5e-f12f-4711-8de1-1df07dc98e18",
+          "comment": "Aula Studio Falcone e Borsellino, 20/11/2026",
+          "command": "open",
+          "target": "/aule/chiusure",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b42e8c3e-f0e4-4407-8b8d-8fc9023844cf",
+          "comment": "",
+          "command": "select",
+          "target": "id=idAula",
+          "targets": [],
+          "value": "value=1"
+        },
+        {
+          "id": "74a4133e-d06d-4ae5-897d-5ff808403048",
+          "comment": "Data 2026-11-20",
+          "command": "executeScript",
+          "target": "document.getElementById('data').value = '2026-11-20';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "262f9ad6-e58c-41b6-a862-d9baf16e5f72",
+          "comment": "",
+          "command": "type",
+          "target": "id=motivo",
+          "targets": [],
+          "value": "Manutenzione impianto elettrico"
+        },
+        {
+          "id": "f61d8f5a-eb16-4ec9-adf2-053b7241d5c8",
+          "comment": "Passo 2: avviso",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Verifica prenotazioni')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cee50443-bfba-4ded-a4bb-5c4c5ca8d5ca",
+          "comment": "Oracolo, passo 2",
+          "command": "assertText",
+          "target": "css=.avviso-chiusura > p",
+          "targets": [],
+          "value": "Ci sono 18 prenotazioni attive che verranno annullate."
+        },
+        {
+          "id": "73e08b19-484f-408a-9986-f0d5df4b76cb",
+          "comment": "Passo 3",
+          "command": "click",
+          "target": "xpath=//div[contains(@class,'avviso-chiusura')]//button[contains(normalize-space(.), 'Conferma chiusura')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "edb6dd66-ac96-4fd7-a7cb-aa5a41dbd212",
+          "comment": "Oracolo",
+          "command": "assertText",
+          "target": "css=div.messaggio.successo",
+          "targets": [],
+          "value": "La chiusura è stata registrata."
+        },
+        {
+          "id": "9df0af3c-25a9-499a-a435-cc4ea5f21304",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//section[contains(@class,'chiusure-programmate')]//tr[td[1]='Aula Studio Falcone e Borsellino' and td[2]='20/11/2026']/td[3]",
+          "targets": [],
+          "value": "Manutenzione impianto elettrico"
+        },
+        {
+          "id": "e5b439e7-b248-4493-92ed-ad3f1e92f7bb",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ad559912-ca17-4831-865c-455f91a29f0b",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "m.rossi@studenti.unisa.it"
+        },
+        {
+          "id": "1fb01b34-65b8-4e00-8f93-021e96ac6223",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "0c0ad247-85fb-48a0-b9fa-1cb93c796f58",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d5237e10-2654-4d52-8232-b64293cd8efe",
+          "comment": "Lo studente Mario vede le sue prenotazioni",
+          "command": "open",
+          "target": "/prenotazioni/mie",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "38648261-afe5-4907-9955-cdd1ae7015c0",
+          "comment": "Le prenotazioni del 20/11 sono Annullate",
+          "command": "assertElementPresent",
+          "target": "xpath=//tr[contains(., '20/11/2026') and contains(., 'Annullata')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4d9b230f-a691-4957-9405-80881d5b7919",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//tr[contains(., '20/11/2026') and contains(., 'In attesa di check-in')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a88d6b84-928a-47c7-9fb3-8fc238257ecb",
+          "comment": "La prenotazione del 21/11 resta invariata",
+          "command": "assertElementPresent",
+          "target": "xpath=//tr[contains(., '21/11/2026') and contains(., 'In attesa di check-in')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "370b920c-a4fc-4ea4-acb6-5972f4cc5abc",
+          "comment": "Per gli studenti l'aula è Chiusa il 20/11",
+          "command": "open",
+          "target": "/prenotazioni/cerca?data=2026-11-20&oraInizio=09:00&oraFine=11:00",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bb823813-5896-4374-ab81-613f42b126b1",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//article[.//h3='Aula Studio Falcone e Borsellino']//span[contains(@class,'stato-chiusa')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "0bc17caf-5b96-4da0-a165-635874fbb6ef",
+      "name": "TC_GA_6 – Annullamento dell'operazione",
+      "commands": [
+        {
+          "id": "521b8012-4fae-4066-9a6d-cf6cf14b7c23",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b94051ba-7640-4ba7-bdc5-efdd14527871",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "g.esposito@unisa.it"
+        },
+        {
+          "id": "b312bd2f-11c2-4d98-b315-bf05325a5300",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "0428b83f-be85-47af-8c20-b9e541846453",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a5a01a00-da81-4fbd-99f0-aeafc9f0dcf4",
+          "comment": "Biblioteca Scientifica – Sala Studio A, 25/11/2026",
+          "command": "open",
+          "target": "/aule/chiusure",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "14634b12-35fa-476c-bc52-51931bcc77b9",
+          "comment": "",
+          "command": "select",
+          "target": "id=idAula",
+          "targets": [],
+          "value": "value=2"
+        },
+        {
+          "id": "42333310-b2ac-4f3c-a1a4-77f3ba30a556",
+          "comment": "Data 2026-11-25",
+          "command": "executeScript",
+          "target": "document.getElementById('data').value = '2026-11-25';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c02b61a0-f080-4a86-b5e3-bc3cc17d868e",
+          "comment": "",
+          "command": "type",
+          "target": "id=motivo",
+          "targets": [],
+          "value": "Evento di dipartimento"
+        },
+        {
+          "id": "34497343-a05c-470c-b84b-e0c6e663766b",
+          "comment": "Passo 2: avviso",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Verifica prenotazioni')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12132a92-72b8-46ef-b46f-da3f2002272d",
+          "comment": "Oracolo, passo 2",
+          "command": "assertText",
+          "target": "css=.avviso-chiusura > p",
+          "targets": [],
+          "value": "Ci sono 9 prenotazioni attive che verranno annullate."
+        },
+        {
+          "id": "e845e306-52e4-4f0e-bc30-e79eca0dde71",
+          "comment": "Passo 3: Annulla",
+          "command": "click",
+          "target": "xpath=//div[contains(@class,'avviso-chiusura')]//a[contains(normalize-space(.), 'Annulla')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "adafe4b2-8d16-4426-bb0c-f3052da5154b",
+          "comment": "L'operazione è interrotta",
+          "command": "assertElementNotPresent",
+          "target": "css=.avviso-chiusura",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ac566295-bb0e-4515-a913-1d75d77010e2",
+          "comment": "Nessuna chiusura registrata",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//section[contains(@class,'chiusure-programmate')]//tr[td[2]='25/11/2026']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0cc2beb7-5ba0-4146-ba75-0dcdaa4dd7df",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "36a9fe5d-09ea-4c3d-8749-b15fc6f43efa",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "m.rossi@studenti.unisa.it"
+        },
+        {
+          "id": "a4322b93-908f-4b07-ac08-5aefffa8dc43",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "e0ed5ed7-bab8-44e4-a81a-c2e85f2e9fd8",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a9a30ff8-8f12-463b-91cf-91521947c7b6",
+          "comment": "",
+          "command": "open",
+          "target": "/prenotazioni/mie",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "606a16d4-efce-47d5-8465-aa88b0a13560",
+          "comment": "Le prenotazioni restano attive",
+          "command": "assertElementPresent",
+          "target": "xpath=//tr[contains(., '25/11/2026') and contains(., 'In attesa di check-in')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "b09d9152-1aa9-442f-98a4-2c91d715d886",
+      "name": "UC_GA_1 – Chiusura di un'aula",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "9e05afd3-8d6e-4a59-94dc-c7a96d5b8431",
+        "32a07778-29d0-4455-a56f-c88eb49f0f7a",
+        "4f0cf9ac-75fc-4ef3-a97c-7f270340973b",
+        "fea1cb01-727f-41f0-84c4-7f93c8145299",
+        "ed362faa-453d-4bc0-8925-7453daec649f",
+        "0bc17caf-5b96-4da0-a165-635874fbb6ef"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:8080/"
+  ],
+  "plugins": []
+}
