@@ -64,8 +64,15 @@ Le pagine Thymeleaf sono in `src/main/resources/templates/<sottosistema>/` e usa
 
 - Non si lavora su `main`: ogni attività ha un branch `feature/<argomento>` (es. `feature/chiusura-aula`).
 - Pull request piccole, una per attività, con la CI verde.
-- Review a rotazione: Manuel rivede Giulia, Giulia rivede Andrea, Andrea rivede Manuel.
+- Revisioni: Andrea rivede le pull request di Manuel e Giulia; quelle di Andrea le approvano Manuel o Giulia.
 - Un Controller usa soltanto la facade del proprio sottosistema; una facade usa un altro sottosistema
   soltanto tramite la sua facade (ODD, pattern Facade).
 - I Service ricevono il `Clock` per iniezione e non usano `LocalDateTime.now()`, così i test fissano l'orario.
   Nei test si usa `TestClockConfig` (src/test/.../config), fisso al 16/11/2026 alle 09:00 come nel Test Plan.
+
+## Test di sistema
+
+Le suite di Selenium IDE sono nella cartella `test-sistema/`: `StudyDesk_TC_GP.side` (UC_GP_1),
+`StudyDesk_TC_GA.side` (UC_GA_1) e `StudyDesk_UC_GS_1.side` (UC_GS_1), con gli script SQL che preparano i dati.
+Per eseguirle si avvia l'applicazione con i profili `dev,sistema`: l'orologio è fisso al 16/11/2026 alle 09:00,
+la data delle pre-condizioni del TCS. Prima di ogni suite si ricaricano `studydesk_init.sql` e `studydesk_data.sql`.
