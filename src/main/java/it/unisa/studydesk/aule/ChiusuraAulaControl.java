@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.dao.DataAccessException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -87,7 +88,15 @@ public class ChiusuraAulaControl {
             redirectAttributes.addFlashAttribute("idAulaSelezionata", idAula);
             redirectAttributes.addFlashAttribute("dataSelezionata", data);
             redirectAttributes.addFlashAttribute("motivoSelezionato", motivo);
-        }
+        } catch (DataAccessException e) {
+        // Errore nel salvataggio (RAD UC_GA_1, flusso 5.a): la transazione viene annullata
+        redirectAttributes.addFlashAttribute("errore",
+                "Non è stato possibile registrare la chiusura. Riprova più tardi.");
+        redirectAttributes.addFlashAttribute("idAulaSelezionata", idAula);
+        redirectAttributes.addFlashAttribute("dataSelezionata", data);
+        redirectAttributes.addFlashAttribute("motivoSelezionato", motivo);
+    }
+
 
         return "redirect:/aule/chiusure";
     }

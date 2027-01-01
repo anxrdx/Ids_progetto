@@ -1,0 +1,2072 @@
+{
+  "id": "9f1b3dfa-b8bb-41df-991e-b962e4b6f2e1",
+  "version": "2.0",
+  "name": "StudyDesk – Test di sistema UC_GS_1",
+  "url": "http://localhost:8080",
+  "tests": [
+    {
+      "id": "fcfb4f9c-eeec-43fd-8d28-e0bb1372a855",
+      "name": "TC_GS_1",
+      "commands": [
+        {
+          "id": "859ad7dd-a6c7-44eb-98e6-7d1b6bb42055",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a7e5833a-945b-434a-b8c0-16f59b92a197",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "a864f12c-564c-47c4-9475-65289fb566c1",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "824a7299-1e82-4cac-bc1c-501da218549d",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2dcca831-b773-4a06-895c-cb9e760182ad",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "90efa2a0-1e79-4688-b762-f04972c4f0f7",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6dcb9fc6-dc9e-4bae-ab4f-a2a95849dea3",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "c449c2f7-6158-431f-bd2b-428f03aa48ae",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "7e338361-5ddf-490e-88bf-dc7a35994de8",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "2ae51a3c-3929-412a-8202-d4fce3045309",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3b4fd3e5-00fa-431e-bc13-c65dbf25c378",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il campo “Durata massima prenotazione” non è compilato."
+        },
+        {
+          "id": "f185319a-1d13-431e-bd0a-c08ed4b68fd7",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "79e31b50-6aa4-44a9-8d07-ba86fe9187de",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "150747fd-689e-4bf1-b8e8-052f52447e99",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "4f220b9b-b68f-4c50-b6f9-375788f77c45",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "13ba8454-ac09-4a02-9361-b1d4742e350d",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "92d4a170-3466-4330-8a6e-b9cf0d4a4345",
+      "name": "TC_GS_2",
+      "commands": [
+        {
+          "id": "4a8c9c40-cfaf-49c8-a110-14c5f1e523c7",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c0f4e30a-2e3c-427b-9a31-8ab2d3910885",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "3a20f507-7895-4afa-9fb2-98447c9d1455",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "27687aed-b0d9-4624-a985-4ef1a603a9f6",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b7f5beca-203e-44cd-ace4-f720bc62c440",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e52f24e8-45c6-4eb7-b45d-42b225e7f793",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "3,5"
+        },
+        {
+          "id": "7892c15e-672a-4980-8541-ed844b947c3c",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "ba0af6ed-1fd1-463c-ad95-55a21993cd0c",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "913572e5-db5f-42ac-960e-5090ce654437",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "02ef073b-2bf8-447a-a8a4-cee8be92d945",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2f00257-a0b9-41e5-927e-a775c6c9d5ce",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il valore del campo “Durata massima prenotazione” non è un numero intero."
+        },
+        {
+          "id": "032d4274-1ec8-40da-9f87-08f7229615ca",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "13cefdb0-969a-47fc-9222-1035b977ab18",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "d2c8f01f-2b69-49a1-8b79-826a9577c4fd",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "d5a5449a-b0fd-43e5-8ae7-a69962fe9630",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "e6398523-745e-4907-84e8-64b38a2c4ea7",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "6168de01-934a-4962-99ba-0a770f02a42d",
+      "name": "TC_GS_3",
+      "commands": [
+        {
+          "id": "b733d81e-3dc3-4741-8637-d5c1297a5b3e",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dc1c0283-4476-4c33-b617-d7194fc13a4f",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "cea498b4-4f2b-4771-ad22-f7ef3203484f",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "69f70af8-9724-4d1c-8dea-85ff361e9bcf",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "66437f8c-cb7d-4ed1-b4b6-4137ec829e93",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "07730b3b-db07-4d48-abd6-cd4d6db7fcb6",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "13"
+        },
+        {
+          "id": "e8b2d51e-dc04-4da0-8794-2d1183a4cb22",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "965e07a6-ee8c-4b1d-9ef4-d8f7cf064d99",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "65de661e-31a1-4417-965d-1eb33a06fa05",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "c9b2fbef-8855-411c-a79f-e0b10cb32b87",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bc331615-3781-407a-9a12-0c0688d02097",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il valore del campo “Durata massima prenotazione” è fuori dai limiti: deve essere compreso tra 1 e 12."
+        },
+        {
+          "id": "5a86bd52-b639-4eed-b092-12c83a8d02e5",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5fd60d9f-cd54-4b1f-ada8-3aa58526b065",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "23a77c1a-47e0-4528-a2ff-5b813452ec03",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "e9775e11-ad54-4d2a-8ff0-39a2fd6e0265",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "c65f0dd0-c21f-4a73-abc4-300e575ad0d1",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "268cd34a-ea49-437e-bfa0-a2f16d37156c",
+      "name": "TC_GS_4",
+      "commands": [
+        {
+          "id": "e945013f-41f8-437a-838f-2d7734d35fe7",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d75217cd-13c3-4f7c-8859-7c1c9471961c",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "7c299309-ae7e-4d50-b825-d4e1a81cfbae",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "641d338c-df1f-4a16-8529-5fc2629fc25f",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b17489a4-41df-409f-b426-20d7ed15adf0",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7a4c81f4-679f-4a58-9f99-fca0c31de567",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "3a3f906d-a913-4e58-aa2a-d5c0fd11a2e5",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "95dd9673-efb6-43ba-9237-895c0d07e6e3",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "f28e8c13-5261-4d1c-9b43-74d4363d209f",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "32edd3dd-41fe-4591-aec7-5daa14fbbdd5",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fb79d6a0-4bbd-46a0-b57f-8be5ec915529",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il campo “Tempo massimo per il check-in” non è compilato."
+        },
+        {
+          "id": "6af0368d-3584-437a-9214-68043bc45c9c",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8f289f2b-1a24-4126-abe1-00afebf66129",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "e6f77608-c8f1-4af6-a968-cf508dd769d7",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "55eb7202-edb3-440b-8e34-7cf5dba396b3",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "1d55ffff-12ef-491d-9522-cc72efab0495",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "48aaaa8c-086b-458a-a45b-bb58df88e94d",
+      "name": "TC_GS_5",
+      "commands": [
+        {
+          "id": "5159fe16-1a7d-4941-929e-b412a637bc3f",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6fb5e1bf-79f9-4e10-b894-7f65f1db7cde",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "b8eede88-d131-459d-b2de-ea366a33d275",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "98fe056a-f61c-4c72-8786-17642bf12032",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7b112e7c-f8e7-4c80-83e2-6978b1cc78f0",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9bdeab58-4740-47e9-ac4d-7d949c62219a",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "e574e722-cbf3-47fe-8d64-e8cc08cb291c",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "10.5"
+        },
+        {
+          "id": "474f1f71-252a-4b4a-945f-68a03c31eede",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "8e76d4cb-37db-40f3-88be-36f59d0289c3",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "62cffb50-2413-49d1-816e-e40c9480d9f0",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6cb73b27-6491-415e-8518-f6a15072fe0f",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il valore del campo “Tempo massimo per il check-in” non è un numero intero."
+        },
+        {
+          "id": "f696acf5-019b-453e-a26f-3e8fc1bc5a1b",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "51c5af92-0747-411a-bf57-d82a51264a0a",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "b8885957-e4e5-428e-9916-b0a9b5e14af0",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "2d20e68d-02ed-4920-9144-32fd8cee7df5",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "57a622c1-415a-46de-9854-e1482eee9cbd",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "92739a54-350e-4d8b-9e79-010dbfe8fa31",
+      "name": "TC_GS_6",
+      "commands": [
+        {
+          "id": "27767127-4bdc-4c33-9567-74a6779cf3c5",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "71c690a0-cdf3-4025-ab05-150dd2d158a9",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "28abd70f-14d9-40e7-a2c9-45cf143e4ff1",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "2019563a-8577-496f-9fc8-3c5372420781",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "45ee2811-3f5c-4d36-958d-264449dacb24",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8418ee03-5dfe-4d9a-8a86-e61949aba3b0",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "93a6f995-1d3a-4bfb-b13f-f1e6b84ff567",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "90"
+        },
+        {
+          "id": "b54d74d4-04de-47eb-9a57-825b93fe40d6",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "2f2b4417-3165-411a-956c-11baf5eaa555",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "becdecd5-f526-40e3-ac34-bb5d281bb7fd",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "03b78bb7-c012-4ef9-b052-f29667d1c1fa",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il valore del campo “Tempo massimo per il check-in” è fuori dai limiti: deve essere compreso tra 5 e 60."
+        },
+        {
+          "id": "4daea254-8d53-469d-987f-b5b935547190",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "48572f5f-365b-4e7d-a1ac-c6ea9708837a",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "c6a4f9ef-76d6-4d7a-94e4-369ed88f60f6",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "710c49fa-2823-41f8-8b78-7734bcd271ea",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "c85ba224-0213-4697-b39c-0af79f9e2a5a",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "9a8a7fb9-90d9-4baf-826b-ff9df5b1981a",
+      "name": "TC_GS_7",
+      "commands": [
+        {
+          "id": "46957b32-f665-485f-ae74-fbeddaec7e94",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "401b8220-c3c5-4856-bb3c-00519242b9b8",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "901d15b6-f401-474d-89b8-55014d534b71",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "1b5fa808-5227-41a3-9899-abd8cb62e88e",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4945304b-7360-4a59-a382-2fccdfc82661",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b93c2697-cf02-47d7-98e8-a2ce5e2fd5af",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "d6317ba1-9c9f-40f7-8b36-a8c3228e1490",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "33edf298-9a3d-4711-8d7b-1689fd874ade",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0bde24cd-3b5e-4a47-95f1-f5e32fdf67ea",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "b38603ae-7004-45de-ba78-5ed3b3f8c74e",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "890c3259-457b-475c-bb6d-f29f06000ad3",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il campo “Numero di no-show prima del blocco” non è compilato."
+        },
+        {
+          "id": "5adf58cc-5cfb-42b5-aab1-bd29656813c9",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5d46fb3a-efbb-46de-a1f4-18cc23ab9e5a",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "e0845cad-e519-4c12-a86a-9c6e352bfb6c",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "7027f922-66b1-4910-8242-cb75dec6174a",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "36e7385f-8b1f-49a2-bca3-9cdabb649533",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "4f5ac876-0afd-49ac-ba03-7221653b41a8",
+      "name": "TC_GS_8",
+      "commands": [
+        {
+          "id": "4d9ab096-ccea-4204-be2d-72befa52a489",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ae977ede-ad0f-4c75-9c79-23083ffda841",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "6b8f8d65-cd43-4435-8413-8ecd818dd9ad",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "943871ca-69ce-4dde-b3d3-109262369880",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "635820fa-89bf-4913-ba9e-553faf11d17d",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7e84ac8a-eb8d-4913-8b01-22404584be59",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "07842ae9-398a-4139-8c2e-e8e86116f6b6",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "02aabf86-9030-47f9-af99-c35317d27514",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "due"
+        },
+        {
+          "id": "2fc5c21a-1941-4400-a387-72fd6a04bb19",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "7b299fe0-7e51-43b5-9392-d5f23803b708",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "744abdb3-e8bd-4552-8f01-0d9823df7af8",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il valore del campo “Numero di no-show prima del blocco” non è un numero intero."
+        },
+        {
+          "id": "c40dbe6e-dee8-400e-a564-cf0ca8a8d853",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "157f87b8-6154-4333-a4fb-8f1000405a96",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "5b48f735-962d-4281-a2d6-3ded08f87fe2",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "b690136f-3c6c-4c6d-8ce8-7520158b5f6e",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "882e6640-96ab-4769-b4d1-6d343cb29fcb",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "57f81e55-eded-4de1-9df0-dab3508f8da9",
+      "name": "TC_GS_9",
+      "commands": [
+        {
+          "id": "000a620d-17c7-4843-9d60-be4f8ff324fd",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "121588c7-395d-40b7-8634-383a28ff2f36",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "093945ea-d2c5-447f-808d-d76aace345cc",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "4fdd406a-ebd2-458f-8266-581df80f8dba",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d9edd3ac-e101-48c0-8f2f-2fe1aa5a88b8",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0ae06e96-bd3b-449f-8497-f61fa61e2c6d",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "c65e1eff-592e-482d-ad7a-6ce0dac4d32b",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "6e7b48e3-7eab-422a-8f54-cfc2c3b8becf",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "0"
+        },
+        {
+          "id": "73499631-7fe8-4581-8ac9-cfff50ddd596",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "16e71185-a808-4ed9-b3a7-9745b0728a86",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c60cefba-9a27-4ab2-be7a-43e9b995b8ea",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il valore del campo “Numero di no-show prima del blocco” è fuori dai limiti: deve essere compreso tra 1 e 10."
+        },
+        {
+          "id": "7d7dd07f-eee7-4572-a3fa-8218a5f8a0e6",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f7ae98e9-becf-4056-bedb-a2b32f42a227",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "57c95d13-09f8-4494-966a-b22db725d90c",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "0ad98c39-395e-4a1d-ab13-dc4a717b1e31",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "99af5441-92e2-4ca9-81df-39be305a91eb",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "0b7fe60c-1ffe-4722-a488-c6a2b666d33d",
+      "name": "TC_GS_10",
+      "commands": [
+        {
+          "id": "926f4dd4-1474-4e9c-a977-36bbd22655cc",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2c8874f2-0353-4b4f-a0cf-43144cb1dd91",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "883ce9fd-c82d-4e06-abd7-6c07cbdf0b81",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "dc62d305-881a-4f75-aa3f-6c8f5c7d0936",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "43ba77d0-9f20-4d73-a451-f6d39e0d5815",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f214baca-5a1b-46ec-920d-b49a9599e0b6",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "d5072607-51d0-4bc3-8dcc-ad97ef7e76f0",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "86a281fd-6bf8-4ab4-94f2-7dcfc89bf274",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "5"
+        },
+        {
+          "id": "777e5564-9675-495f-9b08-dc93c26c1469",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f5980c91-7619-4c49-b920-b7453181370d",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8461798a-96df-41fa-9097-946151e46488",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il campo “Durata del blocco” non è compilato."
+        },
+        {
+          "id": "5c77c768-4009-4ba4-96bc-b343d0975b9d",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "435ed24c-d315-485e-848f-c55184067043",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "63a78b6e-cbb6-4234-ac3f-89a387a38e4d",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "0afa9f65-1a80-4cf4-830b-c901d7ee9568",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "e54c622f-367b-4b52-846e-9dfd68d38bb8",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "a82b2d8c-8de1-4aa5-a2d8-de5cf0433bba",
+      "name": "TC_GS_11",
+      "commands": [
+        {
+          "id": "76f59d88-4237-4b97-bebb-986dda4aed18",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "557c621f-541b-48f3-9d0d-36a600829d51",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "ac330152-eaeb-4d9b-8684-b74014e33902",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "a4588eae-a257-4fe9-b84c-51ac9b5b00e9",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f3131f60-c91b-4ccd-8354-db22b761d0fa",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aa5741a3-9b42-479e-93d4-96577d4d0004",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "8cb5dcd7-1d93-4d3f-811d-c5970df75669",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "8ef8ff56-7dbc-4731-ab26-5d7cc45d28a2",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "5"
+        },
+        {
+          "id": "05ac5b0b-5def-4d13-8ba8-0bb9e3a55555",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7,5"
+        },
+        {
+          "id": "7fdbe514-f36d-4af9-8aa2-355ece6e8140",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "252ec04f-cadd-4ba1-b974-25e065ac5bf1",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il valore del campo “Durata del blocco” non è un numero intero."
+        },
+        {
+          "id": "1864dc3f-24ce-476a-8f06-73973932f493",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d2cdfd31-58c0-45cf-8a7d-a114ff21ecca",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "e38955d2-f7f4-4634-ac65-140917399661",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "4d2f6080-f09e-4229-a186-b655eeda9c65",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "add1db36-71e7-4810-9816-1a83673e86b8",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "8a00b5db-496b-49d3-8ed5-5409e2e59c50",
+      "name": "TC_GS_12",
+      "commands": [
+        {
+          "id": "6c81d67d-c72b-4d2e-9b01-f9b159918813",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ce18f696-b9f9-453d-acba-8b1d3334870c",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "c71d933a-e290-4a01-b854-944fc8b990bb",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "727951a8-0021-4a55-a599-e7983645573b",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "de7c017f-859e-4ab8-a129-54def4d8bb31",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4ccee055-c44f-43cd-bc60-86e09499c750",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "cd609cbb-aef8-4e3d-8b6b-7af0a79ff6b4",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "a5cf4870-1af3-4337-8669-86cfe86a160b",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "5"
+        },
+        {
+          "id": "1bb1fecf-653d-4a72-83d6-f89bbfed28d0",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "45"
+        },
+        {
+          "id": "fdcfab34-d661-4272-9d95-49214b72bafd",
+          "comment": "Salva modifiche",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9a6b309f-e20d-4da5-82ea-eaf96457659b",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Il valore del campo “Durata del blocco” è fuori dai limiti: deve essere compreso tra 1 e 30."
+        },
+        {
+          "id": "ccdf8a0e-15f2-4503-9731-cef06feb16b5",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c9b7604b-7b60-4f3e-80f5-82c83887c25d",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "339a1867-a530-4e76-b9d6-9033c541d896",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "96c315e3-84c3-4797-9413-142bb2a7c4ad",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "3c738080-02e0-4d8b-9cad-869f9ced3bf9",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "16832829-3201-4679-88e1-eb0f6b12606f",
+      "name": "TC_GS_13",
+      "commands": [
+        {
+          "id": "ba756015-d2e8-4d4d-9650-c5ba72ce3ca8",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a12215c9-5007-4561-b2d9-32efb1a8c501",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "2b6419f3-d2ef-416a-a241-60d6d1ff884c",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "45207177-ffaa-4d55-8cc2-beb09b2bc905",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1331e4d0-7378-4374-b99f-e816f4cf6ab2",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7ea51bd6-f5c5-48ed-a759-1afe4fef88c3",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "b4d214b0-7e9a-4e6e-b96e-02d4aea42161",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "8a2213df-3af9-4dd6-8f61-cd67d8252533",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "840bb4c9-c184-40f3-8a6e-9d7c63fea761",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "1bf9e67c-abf4-495a-ba24-683e5df5f9c1",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d8828f0f-bf4e-432d-a1df-062f6a6d3284",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-errore",
+          "targets": [],
+          "value": "Non ci sono modifiche da salvare."
+        },
+        {
+          "id": "49d9d5fb-8125-4ecc-982c-a1a2ed57a734",
+          "comment": "Le regole di sistema restano invariate",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "13a71a68-8bd8-46dd-834a-1c040fc08ebd",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "63f88ce2-2abb-4cd9-a633-e37c95192def",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "2980170b-76af-45f5-bafc-21169cc8eb9d",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "eaaa349e-7fd0-43f1-9e26-f436573ecdc2",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "542575ef-e147-4c1d-9e89-8a785cab90ca",
+      "name": "TC_GS_15",
+      "commands": [
+        {
+          "id": "e6bf66c0-296a-41d3-93e9-d52d937867a6",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "787f730c-45bd-487d-9b4d-e28ecfe74061",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "c2aeb4e3-a41c-4114-91cd-8957937530f9",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "1bd180ad-a1aa-498d-8a3f-b6aa4f9b4781",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0cddf879-85a9-4b82-a44c-9e940f3f6fd8",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "89fc0791-dd37-4f5e-b1f4-71fe04923380",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "a96f601f-8393-4f77-b687-f37d626e34a4",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "a2af1808-8415-49b6-b81c-aa3c3626e37c",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "5"
+        },
+        {
+          "id": "8bb55728-8ed7-43ae-94c8-98a4de7623ef",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "10"
+        },
+        {
+          "id": "64221204-7ca2-4970-9979-2336c928121c",
+          "comment": "Annulla",
+          "command": "click",
+          "target": "css=a.btn-annulla",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2b5cff00-2be3-497b-a882-db85776d77e5",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "cc17291d-20cf-47e8-a296-bdb3dcf61c87",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "a86e345c-bb38-4d74-832c-9596a8048033",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "b12ed3a8-978b-4732-84d2-ec6ee504db62",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "86ef7edb-d80d-4e7a-85db-c3828b4543f0",
+      "name": "TC_GS_14",
+      "commands": [
+        {
+          "id": "58b6c502-7bd0-40b3-9729-aae0873ed4a5",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8a96a2b5-c88c-4de1-8fe3-01cf7654d6d3",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "a.russo@unisa.it"
+        },
+        {
+          "id": "382e6cd5-18cb-4796-97fb-d93d418419e2",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Password123!"
+        },
+        {
+          "id": "f524a11a-8756-4dc8-8ecb-2907cf1fb9ea",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=submit]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "81620b76-32c5-4f92-8e86-23e8688fea66",
+          "comment": "",
+          "command": "open",
+          "target": "/regole",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69d6f4fe-a2e4-4972-a192-9a202005473f",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "a7c09cf5-a642-4016-993c-b127fd9f9de9",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "1de8315f-7746-470c-85c5-9c1f726b140a",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "5"
+        },
+        {
+          "id": "94ea69bd-045c-474e-86f6-7be61ef1056e",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "10"
+        },
+        {
+          "id": "a066394b-8b8b-411e-8204-c5a645a5338c",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "01c87399-7064-433f-8ea6-6aa6002d451f",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-successo",
+          "targets": [],
+          "value": "Le modifiche sono state salvate."
+        },
+        {
+          "id": "79e85a8f-f04f-48b2-b54b-3585e5f9f43a",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "6"
+        },
+        {
+          "id": "7bfbe943-62d6-4c29-8c3e-8abd2dfd8fd5",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "c65650cd-3ecc-4c6f-9dff-a3e0d7b05b1a",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "5"
+        },
+        {
+          "id": "d65c30e3-ba3a-4e0b-8c99-0c1a9d93e486",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "10"
+        },
+        {
+          "id": "4bfd2614-ddba-4207-abd3-190e4d34dc24",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataMassima",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "4dbf3df8-4276-4853-93c0-5431d8a8502e",
+          "comment": "",
+          "command": "type",
+          "target": "id=tempoCheckIn",
+          "targets": [],
+          "value": "15"
+        },
+        {
+          "id": "8ba5b020-f6bd-42a9-8dab-c9a25dba7a75",
+          "comment": "",
+          "command": "type",
+          "target": "id=numeroNoShowBlocco",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "838e437c-2656-4364-83da-bc19c26aa032",
+          "comment": "",
+          "command": "type",
+          "target": "id=durataBlocco",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "090f7680-1d4f-43b2-b3d6-0b0153204489",
+          "comment": "Ripristino dei valori iniziali per i test successivi",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4b8be369-0a04-448a-8a21-f8339354364b",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.messaggio-successo",
+          "targets": [],
+          "value": "Le modifiche sono state salvate."
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "52aad7c2-81b3-41f3-9cdd-0dc23e73861e",
+      "name": "UC_GS_1 – Modifica delle regole di sistema",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "fcfb4f9c-eeec-43fd-8d28-e0bb1372a855",
+        "92d4a170-3466-4330-8a6e-b9cf0d4a4345",
+        "6168de01-934a-4962-99ba-0a770f02a42d",
+        "268cd34a-ea49-437e-bfa0-a2f16d37156c",
+        "48aaaa8c-086b-458a-a45b-bb58df88e94d",
+        "92739a54-350e-4d8b-9e79-010dbfe8fa31",
+        "9a8a7fb9-90d9-4baf-826b-ff9df5b1981a",
+        "4f5ac876-0afd-49ac-ba03-7221653b41a8",
+        "57f81e55-eded-4de1-9df0-dab3508f8da9",
+        "0b7fe60c-1ffe-4722-a488-c6a2b666d33d",
+        "a82b2d8c-8de1-4aa5-a2d8-de5cf0433bba",
+        "8a00b5db-496b-49d3-8ed5-5409e2e59c50",
+        "16832829-3201-4679-88e1-eb0f6b12606f",
+        "542575ef-e147-4c1d-9e89-8a785cab90ca",
+        "86ef7edb-d80d-4e7a-85db-c3828b4543f0"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:8080/"
+  ],
+  "plugins": []
+}
