@@ -980,3 +980,9 @@ a.btn {
 .form-azione {
     display: inline;
 }
+
+/* Gestione aule (MU_6, RF_GA_1): "Modifica" è un link ma ha l'aspetto dei pulsanti di azione */
+a.azione-modifica {
+    text-decoration: none;
+    display: inline-block;
+}
